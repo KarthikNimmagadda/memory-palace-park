@@ -1,2 +1,2 @@
 # memory-palace-park
-The Memory Park — 50 places and 150 word slots
+The Memory Park — 1,000 locations and 3,000 loci (three texts at each location)
