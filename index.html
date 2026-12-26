@@ -67,6 +67,11 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
 #toast.on{opacity:1}
 #tip{position:fixed;z-index:4;pointer-events:none;padding:6px 12px;border-radius:12px;transform:translate(-50%,-130%);display:none;white-space:nowrap}
 #fail{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:40;background:var(--paper)}
+.pic{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pic img{max-height:84px;max-width:150px;border-radius:10px;border:1.5px solid var(--line)}
+.pic label{cursor:pointer}
+#rPic{display:none;max-width:100%;max-height:24vh;margin:6px auto;border-radius:12px;cursor:zoom-in}
+#rPic.big{max-height:58vh;cursor:zoom-out}
 </style>
 </head>
 <body>
@@ -88,6 +93,7 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
   <div id="paneOne" style="display:flex;flex-direction:column;gap:8px">
     <input id="eText" placeholder="Heading… (*star* a keyword)" autocomplete="off">
     <input id="eNote" placeholder="Mnemonic: picture it doing something odd" autocomplete="off">
+    <div class="pic"><img id="eImg" alt="Attached picture" hidden><label class="ghost mini">🖼 Add picture<input id="eFile" type="file" accept="image/*" hidden></label><button type="button" class="mini" id="eDrop" hidden>✕ Remove</button><span class="muted">or paste one</span></div>
     <div class="row"><button id="eH" class="primary grow">Heading ↵</button><button id="eS" class="warm grow">Sub ⇧↵</button></div>
   </div>
   <div id="paneList" style="display:none;flex-direction:column;gap:8px">
@@ -101,6 +107,7 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
 <div id="recall" class="glass">
   <div class="muted" id="rInfo"></div>
   <div id="answer"></div>
+  <img id="rPic" alt="Picture for this locus">
   <div class="muted" id="rNote"></div>
   <div class="row" style="margin-top:8px">
     <button id="rPrev" class="ghost">←</button>
@@ -131,6 +138,7 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
   <select id="xType"><option value="heading">Heading</option><option value="subheading">Subheading</option></select>
   <input id="xText" placeholder="What lives here? (*star* a keyword)" autocomplete="off">
   <textarea id="xNote" rows="3" placeholder="Mnemonic / visual cue"></textarea>
+  <div class="pic"><img id="xImg" alt="Attached picture" hidden><label class="ghost mini">🖼 Add picture<input id="xFile" type="file" accept="image/*" hidden></label><button type="button" class="mini" id="xDrop" hidden>✕ Remove</button><span class="muted">or paste one</span></div>
   <div class="row"><button type="button" id="xDel" class="warm">Clear locus</button><span class="grow"></span><button type="button" class="ghost" data-close>Close</button><button class="primary">Save plaque</button></div>
 </form></div>
 
@@ -1366,7 +1374,7 @@ function sanitize(data){
   return data.topics.map(t=>({ id:String(t.id||uid()).replace(/[^\w-]/g,''), name:String(t.name||'Untitled').slice(0,80),
     color:/^#[0-9a-f]{6}$/i.test(t.color)?t.color:COLORS[0], finishedAt:t.finishedAt||null,
     entries:(Array.isArray(t.entries)?t.entries:[]).map(e=>({...e,locusId:spot(e?.locusId)})).filter(e=>e.locusId&&!taken.has(e.locusId)&&taken.add(e.locusId))
-      .map(e=>({locusId:e.locusId, type:e.type==='subheading'?'subheading':'heading', text:String(e.text||''), note:String(e.note||'')})) }));
+      .map(e=>({locusId:e.locusId, type:e.type==='subheading'?'subheading':'heading', text:String(e.text||''), note:String(e.note||''), ...(/^[\w-]+$/.test(e.img||'')?{img:e.img}:{})})) }));
 }
 function reindex(){
   occ = new Map();
@@ -1553,7 +1561,9 @@ function plaqueTexture(L,hits){
     if(target){ c.fillStyle='#fff0c2'; c.fillRect(34,y0+4,W-68,RH-8); }
     c.fillStyle=t.color; roundRect(c,46,y0+16,122,62,18); c.fill();
     c.fillStyle='#fff'; c.textAlign='center'; c.font='800 38px Nunito, sans-serif'; c.fillText(label(id),107,y0+49); c.textAlign='left';
-    const x=sub?230:190, maxW=W-x-52;
+    const pic = hidden ? null : getPic(e.img), side = RH-28;
+    if(pic){ const k=Math.min(side/pic.width, side/pic.height), w=pic.width*k, h=pic.height*k; c.drawImage(pic, W-48-side+(side-w)/2, y0+14+(side-h)/2, w, h); }
+    const x=sub?230:190, maxW=W-x-52-(pic?side+12:0);
     if(sub){ c.fillStyle=t.color; c.fillRect(196,y0+20,10,RH-40); }
     c.fillStyle='#6d6457'; c.font='700 27px Nunito, sans-serif';
     c.fillText(((i+1)%5===0?`★ Station ${(i+1)/5} · `:'')+(sub?'Subheading · ':'')+(t.name.length>30?t.name.slice(0,29)+'…':t.name), x, y0+32);
@@ -1660,7 +1670,7 @@ function sync(){
   $('dSub').textContent=`${ZONES[zi].name}${nx?` · next text goes to ${label(nx)}`:''}`;
   $('finish').disabled=!t||!!t.finishedAt||!t.entries.length;
   $('entries').innerHTML=t ? `<div class="muted">${esc(t.name)} · ${t.entries.length} loci · ${rangeOf(t)}${t.finishedAt?' · locked':''}</div>`+t.entries.map(e=>
-      `<div class="item ${e.type==='subheading'?'sub':''}"><button class="go" data-go="${e.locusId}"><b>#${label(e.locusId)}</b>${rich(e.text)}</button><button class="mini" data-up="${e.locusId}" title="Move earlier">↑</button><button class="mini" data-down="${e.locusId}" title="Move later">↓</button><button class="mini" data-edit="${e.locusId}" title="Edit">✎</button></div>`).join('')
+      `<div class="item ${e.type==='subheading'?'sub':''}"><button class="go" data-go="${e.locusId}"><b>#${label(e.locusId)}</b>${e.img?'🖼 ':''}${rich(e.text)}</button><button class="mini" data-up="${e.locusId}" title="Move earlier">↑</button><button class="mini" data-down="${e.locusId}" title="Move later">↓</button><button class="mini" data-edit="${e.locusId}" title="Edit">✎</button></div>`).join('')
     : '<div class="muted">Start a topic to begin placing ideas.</div>';
   $('marks').innerHTML=topics.filter(x=>x.entries.length).map(x=>`<i style="left:${(locOf(x.entries[0].locusId)-1)/10}%;width:${(locOf(x.entries.at(-1).locusId)-locOf(x.entries[0].locusId)+1)/10}%;background:${x.color}"></i>`).join('');
 }
@@ -1685,16 +1695,16 @@ $('mTopic').querySelector('form').onsubmit=ev=>{
   const t={id:uid(),name,color:pickColor,finishedAt:null,entries:[]}, s=freshStart(); topics.push(t); activeId=t.id; save(); closeModals(); drawer(true); goTo(locOf(s)); setTimeout(()=>$('eText').focus(),80);
 };
 const needTopic = () => { const t=active(); if(!t||t.finishedAt){ askTopic(); return null; } return t; };
-function put(t,id,type,text,note){
+function put(t,id,type,text,note,img){
   const e=t.entries.find(x=>x.locusId===id);
-  if(e) Object.assign(e,{type,text,note}); else t.entries.push({locusId:id,type,text,note});
+  if(e) Object.assign(e,{type,text,note,img}); else t.entries.push({locusId:id,type,text,note,img});
   occ.set(id,{t,e:e||t.entries.at(-1),i:0});
 }
 function place(type){
   const t=needTopic(); if(!t) return;
-  const text=$('eText').value.trim(); if(!text) return $('eText').focus();
+  const text=$('eText').value.trim(); if(!text && !draft.e) return $('eText').focus();
   const id=nextFree(spotOf(current)); if(!id) return toast('All 3,000 loci are full.');
-  put(t,id,type,text,$('eNote').value.trim()); save(); $('eText').value=$('eNote').value='';
+  put(t,id,type,text,$('eNote').value.trim(),keepPic(draft.e)); save(); $('eText').value=$('eNote').value=''; setDraft('e',null);
   const o=live.get(locOf(id)); if(o) setSign(o); refreshStations(t);
   toast(`${type==='heading'?'Heading':'Subheading'} placed at #${label(id)}`);
   goTo(locOf(nextFree(id)||id)); $('eText').focus();
@@ -1731,14 +1741,15 @@ function openEdit(id){
   $('xTitle').textContent=`#${label(id)} ${L.name}`; $('xSub').textContent=hit?`${hit.t.name} · ${zone}`:zone;
   $('xSlots').innerHTML=[0,1,2].map(n=>{ const s=spotOf(loc,n); return `<button type="button" data-s="${s}" class="${s===id?'on':''}">${label(s)}${occ.has(s)?' ●':''}</button>`; }).join('');
   $('xType').value=hit?.e.type||'heading'; $('xText').value=hit?.e.text||''; $('xNote').value=hit?.e.note||''; $('xDel').style.display=hit?'':'none';
-  open('mEdit'); if(!hit) setTimeout(()=>$('xText').focus(),50);
+  setDraft('x',imgs.get(hit?.e.img)||null); open('mEdit'); if(!hit) setTimeout(()=>$('xText').focus(),50);
 }
 $('xSlots').onclick=e=>{ const b=e.target.closest('[data-s]'); if(b) openEdit(+b.dataset.s); };
 $('mEdit').querySelector('form').onsubmit=ev=>{
-  ev.preventDefault(); const text=$('xText').value.trim(); if(!text) return $('xText').focus();
+  ev.preventDefault(); const text=$('xText').value.trim(); if(!text && !draft.x) return $('xText').focus();
   let t=occ.get(editing)?.t || (active() && !active().finishedAt ? active() : null);
   if(!t){ t={id:uid(),name:'Quick notes',color:COLORS[topics.length%8],finishedAt:null,entries:[]}; topics.push(t); activeId=t.id; }
-  put(t,editing,$('xType').value,text,$('xNote').value.trim()); save(); closeModals(); refreshStations(t); sync();
+  const prev=occ.get(editing)?.e.img, same=prev&&(!imgs.has(prev)||imgs.get(prev)===draft.x);   // keep a picture that hasn't loaded
+  put(t,editing,$('xType').value,text,$('xNote').value.trim(), same?prev:keepPic(draft.x)); save(); closeModals(); refreshStations(t); sync();
 };
 $('xDel').onclick=()=>{ for(const t of topics) t.entries=t.entries.filter(e=>e.locusId!==editing); save(); closeModals(); refreshSigns(); sync(); toast(`Locus #${label(editing)} cleared`); };
 
@@ -1792,6 +1803,7 @@ function showStep(){
   $('rInfo').textContent=`${h.t.name} · ${tour.i+1} of ${tour.ids.length} · ${label(id)} ${L.name}`;
   $('answer').innerHTML=tour.revealed?rich(h.e.text):'What lived here?';
   $('rNote').textContent=tour.revealed?h.e.note:'';
+  const src=tour.revealed&&imgs.get(h.e.img); $('rPic').style.display=src?'block':'none'; if(src) $('rPic').src=src; $('rPic').classList.remove('big');
   $('rReveal').textContent=tour.revealed?'Hide (Space)':'Reveal (Space)';
   refreshSigns();
 }
@@ -1820,8 +1832,56 @@ $('prev').onclick=()=>goTo(current-1); $('next').onclick=()=>goTo(current+1);
 $('free').onclick=()=>{ const n=nextFree(current<N?spotOf(current+1):1); n?goTo(locOf(n)):toast('All 3,000 loci are full.'); };
 $('jump').onclick=()=>{ const n=parseInt(prompt('Jump to location (1–1000)',current),10); if(n) goTo(n); };
 $('scrub').oninput=e=>goTo(+e.target.value);
-$('exp').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify({v:PER,topics},null,2)],{type:'application/json'})); a.download='memory-palace-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
-$('imp').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ topics=sanitize(JSON.parse(await f.text())); activeId=topics.at(-1)?.id||null; endTour(); save(); refreshSigns(); sync(); closeModals(); toast('Backup restored'); }catch{ toast('That file is not a palace backup.'); } e.target.value=''; };
+$('exp').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify({v:PER,topics,images:Object.fromEntries(topics.flatMap(t=>t.entries).filter(e=>imgs.has(e.img)).map(e=>[e.img,imgs.get(e.img)]))},null,2)],{type:'application/json'})); a.download='memory-palace-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
+$('imp').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ const data=JSON.parse(await f.text()); topics=sanitize(data); addPics(data.images); activeId=topics.at(-1)?.id||null; endTour(); save(); refreshSigns(); sync(); closeModals(); toast('Backup restored'); }catch{ toast('That file is not a palace backup.'); } e.target.value=''; };
+
+/* ---- pictures: kept in IndexedDB (far roomier than localStorage), entries hold only an id ---- */
+const imgs=new Map(), decoded=new Map(), draft={e:null,x:null};
+const PIC_RE=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
+const db = new Promise((res,rej)=>{ const q=indexedDB.open('memory-palace-pictures',1); q.onupgradeneeded=()=>q.result.createObjectStore('img'); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); });
+db.catch(()=>{});
+const picLost = () => toast('This browser would not store the picture. Export a backup before closing.');
+function storePic(id,url){ imgs.set(id,url); db.then(d=>{ const tx=d.transaction('img','readwrite'); tx.objectStore('img').put(url,id); tx.onerror=tx.onabort=picLost; }).catch(picLost); }
+function keepPic(url){ if(!url) return undefined; const id=uid(); storePic(id,url); return id; }
+function addPics(map){ for(const [id,url] of Object.entries(map||{})) if(/^[\w-]+$/.test(id) && PIC_RE.test(url)) storePic(id,url); }
+function getPic(id){
+  const url=imgs.get(id); if(!url) return null;
+  let im=decoded.get(id);
+  if(!im){ im=new Image(); decoded.set(id,im); im.onload=()=>refreshSigns(); im.src=url; }
+  return im.complete && im.width ? im : null;
+}
+db.then(d=>{ const q=d.transaction('img').objectStore('img').openCursor();
+  q.onsuccess=()=>{ const cur=q.result; if(cur){ imgs.set(cur.key,cur.value); cur.continue(); } else if(imgs.size){ refreshSigns(); sync(); if(tour) showStep(); } };
+}).catch(()=>{});
+function setDraft(k,url){
+  draft[k]=url; $(k+'Img').hidden=$(k+'Drop').hidden=!url; if(url) $(k+'Img').src=url;
+}
+async function readPic(k,file){
+  const src=URL.createObjectURL(file);
+  try{
+    const im=new Image(); im.src=src; await im.decode();
+    const f=Math.min(1,720/Math.max(im.width,im.height)), cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(im.width*f)); cv.height=Math.max(1,Math.round(im.height*f));
+    const c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,cv.width,cv.height); c.drawImage(im,0,0,cv.width,cv.height);
+    setDraft(k,cv.toDataURL('image/jpeg',.85));
+    toast(k==='x'?'Picture added. Press Save plaque.':'Picture added. Press Enter to place it.');
+  }catch{ toast('That picture could not be read.'); }
+  finally{ URL.revokeObjectURL(src); }
+}
+for(const k of ['e','x']){
+  $(k+'File').onchange=e=>{ const f=e.target.files[0]; if(f) readPic(k,f); e.target.value=''; };
+  $(k+'Drop').onclick=()=>setDraft(k,null);
+}
+addEventListener('paste',e=>{
+  const cd=e.clipboardData, file=[...(cd?.items||[])].find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile();
+  if(!file || cd.getData('text/plain').trim()) return;   // ordinary text pastes as usual
+  const k = $('mEdit').classList.contains('on') ? 'x' : !$('drawer').classList.contains('closed') ? 'e' : null;
+  if(!k) return toast('Open Build or a plaque first, then paste the picture.');
+  e.preventDefault();
+  if(k==='e' && $('paneOne').style.display==='none') return toast('Pictures go in one at a time: use the “One at a time” tab.');
+  readPic(k,file);
+});
+$('rPic').onclick=()=>$('rPic').classList.toggle('big');
 
 const keys=new Set();
 addEventListener('keydown',e=>{
