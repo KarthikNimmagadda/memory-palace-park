@@ -72,10 +72,13 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
 .pic label{cursor:pointer}
 #rPic{display:none;max-width:100%;max-height:24vh;margin:6px auto;border-radius:12px;cursor:zoom-in}
 #rPic.big{max-height:58vh;cursor:zoom-out}
+#powers{position:fixed;z-index:5;right:12px;bottom:112px;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:22px}
+#powers button{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px 4px;font-size:17px;line-height:1.1}
+#powers span{font-size:10px}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="3D memory park"></canvas>
+<canvas id="c" aria-label="3D memory palace"></canvas>
 <div id="banner"><h1></h1><div></div></div>
 <div id="hud" class="glass"><div id="orb">1</div><div><div id="zname"></div><small><span id="counter"></span><span id="pill" class="chip"></span></small></div></div>
 <nav class="glass">
@@ -84,6 +87,7 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
   <button id="bRecall" title="Recall tour">🧠<span>Recall</span></button>
   <button id="bMap" title="Palace map (M)">🗺<span>Map</span></button>
   <button id="bCam" title="Camera (C)">🎥<span id="camLabel">Follow</span></button>
+  <button id="bTheme" title="Switch theme">🌴<span>City</span></button>
   <button id="bBackup" title="Backup">💾</button>
 </nav>
 
@@ -98,11 +102,19 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
   </div>
   <div id="paneList" style="display:none;flex-direction:column;gap:8px">
     <textarea id="bulk" rows="7" placeholder="One point per line.&#10;Indent a line (space, tab or -) to make it a subheading.&#10;Add  | mnemonic  after any line."></textarea>
-    <button id="bulkGo" class="primary">Place every line in the park</button>
+    <button id="bulkGo" class="primary">Place every line in the palace</button>
   </div>
   <div class="row"><button id="finish" class="ghost grow">✓ Finish topic</button><button id="newTopic" class="ghost grow">＋ New topic</button></div>
   <div id="entries" style="display:flex;flex-direction:column;gap:4px"></div>
 </section>
+
+<div id="powers" class="glass">
+  <button id="pUse" title="Use the object (E)">✋<span>Use</span></button>
+  <button id="pJump" title="Jump (Space)">⤴<span>Jump</span></button>
+  <button id="pCrawl" title="Crawl (Z)">🐾<span>Crawl</span></button>
+  <button id="pRoll" title="Roll (R)">🔄<span>Roll</span></button>
+  <button id="pMute" title="Sound on or off">🔊</button>
+</div>
 
 <div id="recall" class="glass">
   <div class="muted" id="rInfo"></div>
@@ -154,7 +166,7 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
 
 <div id="tip" class="glass"></div>
 <div id="toast" class="glass" role="status"></div>
-<div id="fail"><div><h2>The park couldn't load</h2><p>Three.js is fetched from cdn.jsdelivr.net. Check your connection (or ad blocker) and reload.</p></div></div>
+<div id="fail"><div><h2>The palace couldn't load</h2><p>Three.js is fetched from cdn.jsdelivr.net. Check your connection (or ad blocker) and reload.</p></div></div>
 <script>setTimeout(()=>{if(!window.__booted)document.getElementById('fail').style.display='grid'},9000)</script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -164,9 +176,9 @@ Pillar Post Box: c 0 .15 0 .8 .8 .3 X; c 0 1.55 0 .7 .7 2.5 R; c 0 2.9 0 .85 .85
 Fire Hydrant: c 0 .15 0 .7 .7 .3 D; c 0 1.1 0 .5 .55 1.7 R; s 0 2 0 .55 .45 .55 R; c 0 2.5 0 .12 .12 .3 Z; c -.6 1.2 0 .22 .22 .4 Z 0 0 90; c .6 1.2 0 .22 .22 .4 Z 0 0 90; c 0 1.2 .55 .3 .3 .3 Z 90 0 0
 Garden Wheelbarrow: c .9 .4 0 .4 .4 .3 X 90 0 0; b .3 .8 0 1.6 .15 .9 G; b .2 1.15 .5 1.8 .6 .12 G; b .2 1.15 -.5 1.8 .6 .12 G; b 1.1 1.15 0 .12 .6 1 G; b -.65 1.15 0 .12 .6 1 G; b .7 .6 0 .7 .12 .5 D 0 0 -35; b -1.05 1 .45 1.3 .1 .1 M 0 0 10; b -1.05 1 -.45 1.3 .1 .1 M 0 0 10; b -.6 .5 0 .12 .9 .8 D
 Newspaper Kiosk: b 0 1.1 0 2.2 2.2 1.6 H; b 0 1.3 .82 1.7 1 .06 C; b 0 .75 1 2 .12 .45 A; b -.5 .95 1 .5 .3 .35 W; b .4 .9 1 .6 .2 .35 Y; b 0 2.35 0 2.6 .3 2 G; c 0 2.8 0 0 1.3 .7 H; s 0 3.2 0 .15 .15 .15 Z
-Garden Spade: b 0 .5 0 .9 1 .12 S; b 0 1.05 0 .9 .12 .18 D; c 0 2.1 0 .1 .1 2 A; t 0 3.35 0 .28 .09 M; c 0 1.3 0 .14 .14 .5 D
-Digging Fork: c -.45 .55 0 .03 .08 1.1 S; c -.15 .55 0 .03 .08 1.1 S; c .15 .55 0 .03 .08 1.1 S; c .45 .55 0 .03 .08 1.1 S; b 0 1.15 0 1.1 .2 .18 D; c 0 2.15 0 .11 .11 1.9 A; b 0 3.15 0 .7 .16 .16 M
-Leaf Rake: b -.8 .12 0 .08 .25 .1 G; b -.4 .12 0 .08 .25 .1 G; b 0 .12 0 .08 .25 .1 G; b .4 .12 0 .08 .25 .1 G; b .8 .12 0 .08 .25 .1 G; b 0 .3 0 1.8 .15 .15 G; b -.35 .75 0 .1 1.1 .1 G 0 0 -40; b .35 .75 0 .1 1.1 .1 G 0 0 40; c 0 2.3 0 .09 .09 2.4 A
+Garden Spade: b 0 .75 0 1.4 1.3 .14 B; b 0 1.45 0 1.4 .14 .26 D; c 0 2.4 0 .13 .13 1.9 A; b 0 3.4 0 .8 .18 .18 R; b -.35 3.6 0 .14 .5 .16 R; b .35 3.6 0 .14 .5 .16 R; b 0 3.85 0 .84 .16 .18 R
+Digging Fork: c -.7 .8 0 .02 .11 1.6 S; c -.23 .8 0 .02 .11 1.6 S; c .23 .8 0 .02 .11 1.6 S; c .7 .8 0 .02 .11 1.6 S; b 0 1.65 0 1.65 .22 .22 S; c 0 2.6 0 .14 .14 1.8 R; t 0 3.75 0 .38 .12 R
+Leaf Rake: b 0 .14 .1 2.6 .2 .14 G; b -.95 .55 .1 .1 1.2 .08 G 0 0 -52; b -.55 .65 .1 .1 1.2 .08 G 0 0 -34; b -.18 .72 .1 .1 1.2 .08 G 0 0 -12; b .18 .72 .1 .1 1.2 .08 G 0 0 12; b .55 .65 .1 .1 1.2 .08 G 0 0 34; b .95 .55 .1 .1 1.2 .08 G 0 0 52; c 0 2.35 0 .1 .1 2.4 Y; s .9 .2 .7 .3 .12 .25 O; s -.8 .2 .8 .25 .1 .2 Y
 Watering Can: c 0 .9 0 .8 .8 1.8 T; c 0 1.83 0 .65 .8 .12 D; t 0 1.9 0 .65 .09 T; c 1.05 1.35 0 .1 .18 1.4 T 0 0 -55; c 1.6 1.75 0 .3 .12 .25 Z 0 0 -55; t -.85 1.1 0 .5 .1 T
 Hose Reel: b -.8 .9 0 .15 1.8 .9 D; b .8 .9 0 .15 1.8 .9 D; c 0 1.2 0 .25 .25 1.7 S 0 0 90; c 0 1.2 0 .7 .7 1.1 G 0 0 90; c -.62 1.2 0 .9 .9 .1 O 0 0 90; c .62 1.2 0 .9 .9 .1 O 0 0 90; b 1.1 1.2 0 .5 .1 .1 X; c 0 .35 .65 .08 .08 .8 G; c .3 .06 .9 .08 .08 .7 Z 0 0 90
 Lawn Mower: b 0 .55 0 1.9 .45 1.3 R; c -.75 .3 .7 .3 .3 .2 X 90 0 0; c .75 .3 .7 .3 .3 .2 X 90 0 0; c -.75 .3 -.7 .3 .3 .2 X 90 0 0; c .75 .3 -.7 .3 .3 .2 X 90 0 0; c .2 1 0 .4 .45 .55 D; b -1.25 1.45 0 .1 2 .1 S 0 0 45; b -1.6 2.15 0 .15 .15 1.1 X
@@ -1156,7 +1168,20 @@ function mulberry32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = M
 /* ================= ZONES ================= */
 // name, skyTop, horizon, sun, sunI, hemiSky, hemiGround, grass, grass2, foliage, flowers, path, particle, night, fog density
 const Z = (name,top,hor,sun,sunI,hs,hg,grass,grass2,fol,fl,path,part,night,fog) => ({name,top,hor,sun,sunI,hs,hg,grass,grass2,fol,fl,path,part,night,fog});
-const ZONES = [
+const CITY = (()=>{ try{ return localStorage.getItem('mp_theme')==='city'; }catch{ return false; } })();
+const ZONES = CITY ? [
+ Z('Ocean Strip','#3b4fa8','#ff9e8a','#ffd0a0',2.4,'#ffd9e6','#8a6f86','#e8cdbf','#dfc0b6','#2f9e63',['#ff3fa4','#26e0e0','#ffe45c'],'#f3b8b0',0,.3,.0062),
+ Z('Flamingo Beach','#3f86d0','#ffc4b4','#ffe6c4',2.7,'#ffe6ec','#9a8478','#f1dcc0','#ead0b2','#2fa86a',['#ff5c93','#ff9f45','#38e8d0'],'#f7c6c0',0,.08,.0056),
+ Z('Little Canal Quarter','#2f8fbf','#ffe0b0','#fff0c8',2.6,'#dff4ff','#8c8a70','#e3d3b6','#d9c7a8','#278f57',['#22d3c5','#ffcf3f','#ff6f61'],'#cfe0d6',0,.05,.006),
+ Z('Downtown Glass District','#2b5fb8','#bfe6ff','#ffffff',2.6,'#d8ecff','#6f7688','#cfd4dc','#c3c9d3','#2c8c62',['#3fc8ff','#8f7bff','#ff4fd8'],'#b9c2d0',0,.05,.0055),
+ Z('Marina Docks','#355fae','#ffc48f','#ffdfae',2.5,'#ffe8d0','#7b7468','#d9c3a0','#cfb792','#2e955c',['#ff7a3d','#2fe0ff','#fff06a'],'#c99f74',0,.12,.006),
+ Z('Pastel Deco Row','#6d5bc0','#ffb6c8','#ffd2c0',2.4,'#ffe0f0','#86708e','#ecd5da','#e3c8d1','#33a070',['#ff66c4','#7af5c8','#b48cff'],'#d9c4e6',0,.3,.0064),
+ Z('Orange Grove Market','#4a5aa8','#ffad5c','#ffd08a',2.6,'#ffe2c0','#8a6440','#e6c59a','#dcb888','#4b8f38',['#ff8a1f','#ffe04a','#ff4d6d'],'#e8b98c',0,.2,.0064),
+ Z('Sunrise Port','#4c7fd0','#ffd9a8','#fff1c8',2.8,'#e6f2ff','#8c8274','#ddd3c4','#d2c7b6','#2f9a62',['#ffd23f','#ff5d5d','#41d6ff'],'#cbb9a4',0,.02,.0052),
+ Z('Neon Dusk District','#241a5e','#ff5f9e','#ff9ad0',1.8,'#c8a6ff','#4a3e66','#8d7aa6','#83709c','#24755c',['#ff2fb3','#00f0ff','#faff3f'],'#9c7fb4',0,.75,.0064),
+ Z('Midnight Boulevard','#0b0e33','#5b3a9e','#c4d0ff',1.5,'#8f9cf0','#2a2c48','#4c5074','#454a6c','#1f6457',['#ff2fd0','#2ff3ff','#9dff5a'],'#5a5e88',0,1,.007),
+]
+ : [
  Z('Rose Promenade','#5fa8dc','#ffe9c4','#fff0cc',2.5,'#cfe9ff','#8a9a5a','#8fc265','#7fb558','#5a9a50',['#ef6f7a','#ff9d8a','#fff1f1'],'#dcc9a4',2,0,.0095),
  Z('Cherry Blossom Terrace','#7db4e0','#ffe1e6','#fff1ea',2.4,'#ffe3ee','#8f9466','#9cc47a','#8dba70','#f5a9c4',['#ffc2d6','#fff0f5','#f27fa8'],'#e3cfc0',1,0,.0105),
  Z('Bamboo & Koi Garden','#66aeb0','#e4f6df','#f6ffe4',2.3,'#d2f2e6','#5f8a62','#6fae6c','#61a064','#4f9a5c',['#f4f1c9','#ff8a5c','#ffffff'],'#c9c6b2',4,0,.0115),
@@ -1184,12 +1209,15 @@ const locusZ = id => -(id-1)*SP;
 const zoneFloat = z => clamp(-z/(100*SP), 0, 9.999);
 function zoneBlend(z){ const f = zoneFloat(z), i = Math.floor(f); return [ZONES[i], ZONES[Math.min(9,i+1)], smooth((f-i-.88)/.12)]; }
 function mix(z,key){ const [a,b,t] = zoneBlend(z); return rgb(a[key]).clone().lerp(rgb(b[key]), t); }
-function groundY(x,z){
+const SEA = new Set([0,1,4,7,9]);   // districts with a beach on the right
+const hasSea = z => SEA.has(zoneOf(clamp(Math.round(-z/SP)+1,1,N)));
+function parkGround(x,z){
   const d = x - pathX(z), ad = Math.abs(d);
   let y = smooth((ad-10)/16) * (2.6 + Math.sin(x*.11+z*.043)*1.8 + Math.sin(z*.09-x*.05)*1.2);
   if (zoneOf(clamp(Math.round(-z/SP)+1,1,N))===4 && d>0) y = d>10.5 ? -1.1*smooth((d-10.5)/2) : 0; // the lake
   return y;
 }
+const groundY = (x,z) => CITY ? 0 : parkGround(x,z);
 
 /* ================= LOW-POLY MESH KIT ================= */
 class Kit {
@@ -1362,6 +1390,24 @@ const LOCI = [];
   }
 }
 
+{ // the same order in both themes
+  const FAM=[/animal/, /spade|fork|rake|hoe|broom|shovel|pickaxe|hammer|shears|secateurs|trowel|saw|wrench|drill|vice|axe|hatchet|mower|ladder|hose|watering/i,
+    /piano|violin|guitar|harp|trumpet|tuba|horn|saxophone|clarinet|flute|accordion|bagpipes|drum|xylophone|cymbal|maracas|tambourine|organ|gramophone|music/i,
+    /car\b|bus\b|truck|van\b|bike|cycle|boat|ship|plane|train|tram|rocket|scooter|wagon|carriage|tractor|jet|glider|balloon/i,
+    /apple|banana|fruit|cake|bread|cheese|pizza|egg|tea|coffee|milk|cream|candy|sweet|sushi|ramen|pie\b|pot\b|pan\b|jar|bottle|cup/i,
+    /toy|doll|top\b|yo-yo|dice|puzzle|domino|teddy|kendama|pinwheel|ball/i, /statue|temple|arch|gate|tower|pyramid|column|fountain|pagoda|house|hut|shed|tent|cabin/i,
+    /heron|flamingo|swan|pelican|kingfisher|duck|penguin|puffin|gull|egret|peacock|toucan|macaw|robin|bird|crow|owl|vulture|quail|swallow|albatross|stork|ostrich|hornbill|turkey|phoenix|koi|whale|dolphin|shark|fish|octopus|squid|seahorse|crab|lobster|shrimp|turtle|tortoise|crocodile|frog|snake|cobra|lizard|gecko|newt|butterfly|dragonfly|bee\b|beetle|ant\b|spider|snail|bear|panda|wolf|deer|stag|boar|hedgehog|squirrel|raccoon|badger|skunk|moose|bison|elephant|giraffe|zebra|lion|tiger|leopard|hippo|rhino|gorilla|monkey|kangaroo|koala|camel|llama|sheep|cow|pig\b|goat|horse|donkey|dog|cat\b|hare|mouse|bat\b|sloth|armadillo|cheetah|meerkat|fox|yak|orangutan|lemur|warthog|ram\b|mole|chipmunk|hamster|walrus|seal|otter|beaver|platypus/i];
+  const items=LOCI.map(({name,type,parts,custom})=>({name,type,parts,custom})), groups=new Map();
+  const notAnimal=/toy|rocking|statue|stone|lantern|sculpt|model|bath|box|stand|teddy|wheel|cream|feeder|mask/i;
+  for(const it of items){ let f=!notAnimal.test(it.name) && /^(?:.*\b)?(?:x)/.test('') ? 7 : FAM.findIndex((re,i)=>i && i<7 && re.test(it.name));
+    if(FAM[7].test(it.name) && !notAnimal.test(it.name)) f=7; if(f<0) f=0; (groups.get(f) || groups.set(f,[]).get(f)).push(it); }
+  const R=mulberry32(2027), spread=[];
+  for(const [f,list] of groups){ list.sort(()=>R()-.5); list.forEach((it,i)=>spread.push({it,f,key:(i+.2+R()*.6)/list.length})); }
+  spread.sort((a,b)=>a.key-b.key);
+  for(let i=1;i<spread.length;i++) if(spread[i].f===spread[i-1].f){ const j=spread.findIndex((x,n)=>n>i && x.f!==spread[i].f); if(j>0 && j<i+8) [spread[i],spread[j]]=[spread[j],spread[i]]; }
+  spread.forEach(({it},i)=>Object.assign(LOCI[i],it));
+}
+
 /* ================= STATE ================= */
 const KEY='memory_palace_3d_v1';
 const COLORS=['#3f7a5a','#d0683f','#3b6c9c','#a14264','#9e782b','#6d4f8e','#2d7f7a','#b84736'];
@@ -1434,7 +1480,9 @@ const sky = new THREE.Mesh(skyKit.geometry(), new THREE.ShaderMaterial({ uniform
     void main(){ vec3 v=normalize(d);
       vec3 col=mix(hor,top,pow(clamp(v.y*1.7,0.,1.),.75));
       float s=max(dot(v,normalize(vec3(.3,.23,-.92))),0.);
-      col+=sunCol*(pow(s,9.)*.22*(1.-night*.6)+smoothstep(.99945,.9996,s)*.9);
+      ${CITY ? `float band=step(.45,fract(v.y*55.))+step(.245,v.y);
+      col+=sunCol*(pow(s,9.)*.22*(1.-night*.6));
+      col=mix(col,mix(vec3(1.,.35,.55),vec3(1.,.86,.4),clamp((v.y-.15)*7.,0.,1.)),smoothstep(.9945,.995,s)*min(band,1.)*(1.-night*.35));` : `col+=sunCol*(pow(s,9.)*.22*(1.-night*.6)+smoothstep(.99945,.9996,s)*.9);`}
       vec2 p=v.xz/(v.y+.16)*1.5+vec2(time*.006,0.);
       float c=n(p)*.6+n(p*2.3)*.28+n(p*5.1)*.12;
       col=mix(col,mix(vec3(1.),hor,.3+night*.6),smoothstep(.55,.74,c)*smoothstep(.02,.16,v.y)*(.85-night*.55));
@@ -1477,9 +1525,109 @@ const haloMat = new THREE.ShaderMaterial({ uniforms:haloU, transparent:true, dep
   vertexShader:`uniform float dpr; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; gl_PointSize=min(1500.*dpr/-mv.z,190.*dpr); }`,
   fragmentShader:`uniform float night; void main(){ float d=length(gl_PointCoord-.5)*2.; float a=pow(max(1.-d,0.),2.)*(.08+night*.6); gl_FragColor=vec4(1.,.76,.4,a); }` });
 
-/* ================= WORLD CHUNKS (terrain, cobbles, flora) ================= */
+/* ================= WORLD CHUNKS (streets, palms, buildings, neon) ================= */
 const CH = 36, chunks = new Map();
-function buildChunk(ci){
+const neonMat = new THREE.MeshBasicMaterial({vertexColors:true, toneMapped:false});
+const PASTEL = ['#ff9fb8','#7fdcd2','#ffc59a','#c3a6ff','#a8ecc0','#fff0d4','#8fd0ff','#ffe08a'];
+const GLASS = ['#3b6f9e','#2f8f9e','#5a5aa8','#46608a'];
+const SIGNS = ['HOTEL CORAL','PALM MOTEL','LUNA DINER','FLAMINGO CLUB','OCEAN ARCADE','CAFE MARISOL','NEON TIDE','PARADISE BAR','STARLITE','VINYL PALACE','SURF SHACK','CASA SOL'];
+const signMats = new Map();
+function signMat(text,col){
+  const key=text+col; let m=signMats.get(key);
+  if(!m){ const cv=document.createElement('canvas'); cv.width=512; cv.height=128; const c=cv.getContext('2d');
+    c.fillStyle='#1a1030'; roundRect(c,4,4,504,120,28); c.fill();
+    c.strokeStyle=col; c.lineWidth=7; c.shadowColor=col; c.shadowBlur=18; roundRect(c,14,14,484,100,22); c.stroke();
+    let size=62; do { c.font=`900 ${size}px Nunito, sans-serif`; size-=3; } while(c.measureText(text).width>440);
+    c.textAlign='center'; c.textBaseline='middle'; c.fillStyle='#fff'; c.fillText(text,256,68); c.fillText(text,256,68);
+    const map=new THREE.CanvasTexture(cv); map.colorSpace=THREE.SRGBColorSpace;
+    m=new THREE.MeshBasicMaterial({map, toneMapped:false, transparent:true}); signMats.set(key,m); }
+  return m;
+}
+function palm(k,h,col,seed){
+  const R=mulberry32(seed), lean=(R()-.5)*1.2;
+  for(let i=0;i<6;i++){ const t=(i+.5)/6; k.cyl(lean*t*t,h*t,0,.15-.05*t,.2-.05*t,h/6+.05,6,i%2?'#9a6b45':'#8a5d3b',[0,0,-lean*t*2/h]); }
+  for(let i=0;i<7;i++){ const a=i/7*TAU+R(), dx=Math.cos(a), dz=Math.sin(a);
+    k.box(lean+dx*.75,h+.2,dz*.75,1.5,.07,.55,col,[0,-a,.25]);
+    k.box(lean+dx*1.9,h-.05,dz*1.9,1.2,.06,.36,col,[0,-a,-.5]); }
+  for(let i=0;i<3;i++) k.ball(lean+Math.cos(i*2.1)*.22,h-.15,Math.sin(i*2.1)*.22,.17,'#b98a3e');
+}
+// one art deco block; its front faces the street (local -x for the right side)
+function deco(k,n,side,w,d,h,R,neon){
+  const col=PASTEL[Math.floor(R()*PASTEL.length)], trim='#fff6ea', f=-side*w/2, floors=Math.floor((h-2.6)/1.9);
+  k.box(0,h/2,0,w,h,d,col);
+  k.box(0,h+.15,0,w+.3,.3,d+.3,trim);
+  k.box(f*.3,h+.9,0,w*.55,1.4,d*.45,col); k.box(f*.3,h+1.7,0,w*.6,.2,d*.5,trim);
+  k.box(f,h*.5+.6,0,.35,h+1.6,d*.16,trim);                         // central fin
+  n.box(f-side*.2,h*.5+.6,0,.06,h+1.4,.14,neon);
+  for(let i=0;i<floors;i++){ const y=3.4+i*1.9;
+    for(const z of [-d*.29,d*.29]) n.box(f-side*.03,y,z,.04,.85,d*.34,R()<.35?'#ffe9a8':GLASS[Math.floor(R()*4)]);
+    k.box(f-side*.2,y+.62,0,.5,.14,d*.92,trim); }
+  n.box(f-side*.04,1.25,0,.05,1.9,d*.8,'#2a3b5e');                 // shopfront
+  k.box(f-side*.65,2.45,0,1.3,.16,d*.86,neon);                      // awning
+  n.box(f-side*1.32,2.45,0,.07,.12,d*.86,neon);
+  n.box(0,h+.36,d/2+.16,w,.09,.07,neon);
+}
+function tower(k,n,h,R){
+  const col=GLASS[Math.floor(R()*4)], w=4+R()*4, d=4+R()*4;
+  k.box(0,h/2,0,w,h,d,col); k.box(0,h+.8,0,w*.6,1.6,d*.6,col); k.cyl(0,h+3,0,.06,.1,3,4,STONE2);
+  for(let y=3;y<h-1;y+=2.6) for(const [dx,dz,ww,dd] of [[0,d/2+.02,w*.85,.04],[-w/2-.02,0,.04,d*.85],[w/2+.02,0,.04,d*.85]])
+    if(R()<.75) n.box(dx,y,dz,ww,.5,dd,R()<.3?'#ffdf8a':'#9fd8ff');
+}
+function buildChunkCity(ci){
+  const k=new Kit(), n=new Kit(), R=mulberry32(ci*104729+999983), z0=-ci*CH, mid=z0-CH/2;
+  const zi=zoneOf(clamp(Math.round(-mid/SP)+1,1,N)), zc=ZONES[zi], sea=SEA.has(zi);
+  const path=mix(mid,'path'), leaf=mix(mid,'fol'), neon=()=>zc.fl[Math.floor(R()*3)];
+  const at=(z,o,y=0)=>[pathX(z)+o*SEC,y,z];
+  const strip=(a,b,col,y,z)=>{ const p=at(z,a,y), q=at(z,b,y), r=at(z-3,b,y), t=at(z-3,a,y), in_=[p[0],-99,z]; k.tri(p,q,r,col,in_); k.tri(p,r,t,col,in_); };
+  for(let i=0;i<CH/3;i++){
+    const z=z0-i*3, road='#3b3947';
+    for(const side of [-1,1]){
+      const S=(a,b,c,y)=>side<0?strip(-b,-a,c,y,z):strip(a,b,c,y,z);
+      for(let t=0;t<3;t++) S(2.4+t*2,4.4+t*2,rgb((t+i)%2?zc.grass:zc.grass2),0);    // promenade tiles
+      S(8.4,9,rgb('#f7f1e6'),.02); S(9,16,rgb(road),0); S(16,16.6,rgb('#f7f1e6'),.02);
+      S(16.6,20,rgb(zc.grass2),0);
+      if(sea && side>0){ S(20,28,rgb('#f4dca6'),0); S(28,28.8,rgb('#ffffff'),.01); S(28.8,48,rgb(i%2?'#35b9cf':'#3fc4d6'),0); S(48,110,rgb('#2493bb'),0); }
+      else S(20,75,rgb(zc.hg),-.02);
+    }
+    strip(-2.4,2.4,path.clone().multiplyScalar(.82),.015,z);
+  }
+  // walkway: two-tone deco diamonds, neon kerbs, road markings
+  for(let s=0;s<CH/1.5;s++){
+    const z=z0-(s+.5)*1.5, yaw=Math.atan(pathDX(z)), x=pathX(z);
+    k.box(x,.035,z,1.35,.02,1.35,path.clone().offsetHSL(0,0,s%2?.09:-.04),[0,yaw+Math.PI/4,0]);
+    for(const o of [-2.4,2.4]) k.box(x+o*SEC,.05,z,.16,.1,1.75,'#fff1da',[0,yaw,0]);
+    for(const o of [-12.5,12.5]) if(s%3===0) k.box(x+o*SEC,.02,z,.18,.02,1.9,'#ffd23f',[0,yaw,0]);
+  }
+  const lamps=[];
+  for(let i=0;i<3;i++){
+    const z=z0-(i+.5)*12, yaw=Math.atan(pathDX(z));
+    for(const side of [-1,1]){
+      const [px,,pz]=at(z-3,side*8.7); k.at(px,0,pz,R()*TAU,1,()=>palm(k,4.6+R()*2,leaf,ci*31+i*7+side+9));
+      const [qx,,qz]=at(z+2,side*18); k.at(qx,0,qz,R()*TAU,1,()=>palm(k,6+R()*2.5,leaf,ci*17+i*5+side+4));
+      const [lx]=at(z+3,side*16.4), c=neon(); k.cyl(lx,2.2,z+3,.07,.1,4.4,6,'#5a5570'); k.box(lx-side*.5,4.4,z+3,1.1,.09,.09,'#5a5570'); n.box(lx-side*1,4.3,z+3,.45,.16,.3,c); lamps.push(lx-side*1,4.15,z+3);
+    }
+  }
+  const g=new THREE.Group(), signs=[];
+  // buildings
+  for(const side of [-1,1]) for(let i=0;i<4;i++){
+    const z=z0-(i+.5)*9, yaw=Math.atan(pathDX(z));
+    if(sea && side>0){
+      if(i===1 && R()<.7){ const [x]=at(z,36+R()*14); k.at(x,0,z,R()*TAU,1,()=>{ k.box(0,.35,0,1.6,.7,4.2,'#ffffff'); k.box(0,.75,.4,1.1,.3,1.6,neon()); k.cyl(0,2.6,-.4,.05,.05,4,5,DWOOD); k.cone(.0,2.8,.45,1.1,3.2,3,'#fff4ea'); }); }
+      if(i===2){ const [x]=at(z,23.5), c=neon(); k.at(x,0,z,yaw,1,()=>{ for(const a of [-.7,.7]) for(const b of [-.7,.7]) k.cyl(a,.7,b,.07,.07,1.4,5,WOOD); k.box(0,2,0,1.9,1.3,1.9,c); k.cone(0,3.1,0,1.7,.9,4,'#fff6ea'); }); }
+      continue;
+    }
+    const w=5+R()*1.2, d=5.6, h=6+R()*R()*9+(zi===3?5:0), c=neon(), [x]=at(z,side*(21+w/2));
+    k.at(x,0,z,yaw,1,()=>n.at(x,0,z,yaw,1,()=>deco(k,n,side,w,d,h,R,c)));
+    if(R()<.42){ const m=new THREE.Mesh(quad(5.6,1.4), signMat(SIGNS[Math.floor(R()*SIGNS.length)],c));
+      const [sx]=at(z,side*19.4); m.position.set(sx,3.7,z); m.rotation.y=yaw-side*Math.PI/2+(side*.55); signs.push(m); }
+  }
+  // skyline behind
+  for(let i=0;i<9;i++){ const side=sea?-1:(R()<.5?-1:1), z=z0-R()*CH, [x]=at(z,side*(36+R()*30)); const yaw=Math.atan(pathDX(z)); k.at(x,0,z,yaw,1,()=>n.at(x,0,z,yaw,1,()=>tower(k,n,10+R()*R()*(zi===3?38:24),R))); }
+  g.add(solidMesh(k,false), new THREE.Mesh(n.geometry(), neonMat), ...signs);
+  const hg=new THREE.BufferGeometry(); hg.setAttribute('position',new THREE.Float32BufferAttribute(lamps,3)); g.add(new THREE.Points(hg,haloMat));
+  scene.add(g); chunks.set(ci,g);
+}
+function buildChunkPark(ci){
   const k = new Kit(), R = mulberry32(ci*104729+999983), z0 = -ci*CH, mid = z0-CH/2;
   const id = clamp(Math.round(-mid/SP)+1,1,N), lake = zoneOf(id)===4;
   const zc = ZONES[zoneOf(id)], grass = mix(mid,'grass'), g2 = mix(mid,'grass2'), path = mix(mid,'path');
@@ -1521,6 +1669,7 @@ function buildChunk(ci){
     for(let i=0;i<CH/3;i++){ const z=z0-i*3, a=q(z,11), b=q(z,75), c=q(z-3,75), d=q(z-3,11); w.tri(a,b,c,i%2?WATER:'#6ccbe4',[a[0],-9,z]); w.tri(a,c,d,'#5dbbdb',[a[0],-9,z]); } g.add(solidMesh(w,false)); }
   scene.add(g); chunks.set(ci,g);
 }
+const buildChunk = ci => CITY ? buildChunkCity(ci) : buildChunkPark(ci);
 function dispose(obj){ scene.remove(obj); obj.traverse(o=>{ o.geometry?.dispose(); if(o.userData.own){ o.material.map?.dispose(); o.material.dispose(); } }); }
 
 /* ================= LOCI STREAMING & PLAQUES ================= */
@@ -1528,7 +1677,8 @@ const live = new Map();
 function buildLocus(id){
   const L=LOCI[id-1], k=new Kit(), R=mulberry32(id*31);
   k.at(0,0,0,0,L.scale,()=>{
-    k.cyl(0,.03,0,2.7,2.8,.07,14,mix(L.z,'path').offsetHSL(0,-.05,.06));
+    const [za,zb,zt]=zoneBlend(L.z), ring=(zt>.5?zb:za).fl[id%3];
+    if(CITY) k.cyl(0,.02,0,2.95,2.95,.05,18,ring); k.cyl(0,.04,0,2.72,2.8,.08,18,mix(L.z,'path').offsetHSL(0,-.05,.1));
     if(L.custom) L.top=buildObject(k,L.parts||'c 0 1 0 .3 .5 2 S; s 0 2.3 0 .4 .4 .4 Z');
     else BUILD[L.type](k,L.tint,R,id);
     const n=4+Math.floor(R()*6); for(let i=0;i<n;i++){ const a=R()*TAU; k.ball(Math.cos(a)*2.45,.2,Math.sin(a)*2.45,.17+R()*.1,i%3?LEAF:L.tint); }
@@ -1538,7 +1688,7 @@ function buildLocus(id){
   const glow=(k.glow||[]).map(p=>{ const c=Math.cos(L.yaw), s=Math.sin(L.yaw); return [p[0]*c+p[2]*s, p[1], -p[0]*s+p[2]*c]; });
   if(glow.length){ const hg=new THREE.BufferGeometry(); hg.setAttribute('position',new THREE.Float32BufferAttribute(glow.flat(),3)); g.add(new THREE.Points(hg,haloMat)); }
   scene.add(g);
-  const o={g, L, glow:glow.map(p=>[p[0]+L.x,p[1],p[2]+L.z]), sign:null};
+  const o={g, L, body, alive:(rl=>rl.pose==='pet'||['pounce','trot','flit'].includes(rl.anim)||rl.anim==='flap'||rl.anim==='swim'?(rl.anim==='flap'?'flap':rl.anim==='flit'?'flit':rl.anim==='swim'?'swim':'land'):/growl/.test(rl.snd)&&rl.anim==='pounce'?'land':null)(ruleFor(L.name)), glow:glow.map(p=>[p[0]+L.x,p[1],p[2]+L.z]), sign:null};
   live.set(id,o); setSign(o);
 }
 function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
@@ -1623,18 +1773,46 @@ function stream(budget){
 const hero=new THREE.Group(); scene.add(hero); hero.scale.setScalar(1.12);
 const body=new THREE.Group(); hero.add(body);
 const part=(parent,x,y,z,fn)=>{ const k=new Kit(); fn(k); const g=new THREE.Group(); g.position.set(x,y,z); g.add(solidMesh(k)); parent.add(g); return g; };
-const COAT='#2f8f86', SKIN='#f4c7a0', SCARF='#f06a45';
+const COAT=CITY?'#ff5c93':'#2f8f86', SKIN=CITY?'#e8b189':'#f4c7a0', SCARF=CITY?'#26e0e0':'#f06a45';
 part(body,0,0,0,k=>{ k.cyl(0,1.2,0,.26,.4,.72,9,COAT); k.cyl(0,.85,0,.41,.41,.09,9,'#e8d9b0'); k.ball(0,1.55,0,.29,COAT,.2,.24);
-  k.box(0,1.28,-.36,.52,.55,.26,'#b07a45'); k.box(0,1.51,-.38,.56,.17,.31,'#8b5c33'); k.cyl(0,1.67,-.36,.11,.11,.6,8,'#d9584f',[0,0,Math.PI/2]); for(const x of [-.17,.17]) k.box(x,1.42,-.52,.07,.13,.03,BRASS); });
+  if(CITY) for(const [x,y] of [[-.16,1.4],[.18,1.22],[0,1.05]]) k.ball(x,y,-.29,.09,'#fff6ea',.09,.04);
+  else { k.box(0,1.28,-.36,.52,.55,.26,'#b07a45'); k.box(0,1.51,-.38,.56,.17,.31,'#8b5c33'); k.cyl(0,1.67,-.36,.11,.11,.6,8,'#d9584f',[0,0,Math.PI/2]); for(const x of [-.17,.17]) k.box(x,1.42,-.52,.07,.13,.03,BRASS); } });
 const head=part(body,0,1.66,0,k=>{ k.ball(0,.3,0,.34,SKIN,.33,.32); k.ball(0,.34,-.07,.36,'#6b3f2a',.34,.33); k.ball(0,.2,-.2,.22,'#6b3f2a');
   for(const x of [-.12,.12]){ k.ball(x,.3,.3,.045,'#2b2620',.065,.03); k.ball(x*1.7,.19,.28,.055,'#f29a8a',.035,.02); } k.box(0,.16,.31,.1,.03,.02,'#a85a4a');
-  k.cyl(0,.52,0,.54,.56,.06,14,'#f2d58a'); k.cyl(0,.65,0,.25,.32,.23,12,'#f2d58a'); k.cyl(0,.58,0,.325,.34,.08,12,SCARF); k.ball(.3,.6,.12,.08,'#fff4f4'); });
+  if(CITY){ k.ball(0,.52,-.02,.35,'#3a2418',.2,.35); k.box(0,.32,.34,.46,.12,.04,'#1d1c24'); }
+  else { k.cyl(0,.52,0,.54,.56,.06,14,'#f2d58a'); k.cyl(0,.65,0,.25,.32,.23,12,'#f2d58a'); k.cyl(0,.58,0,.325,.34,.08,12,SCARF); k.ball(.3,.6,.12,.08,'#fff4f4'); } });
 part(body,0,1.66,0,k=>{ k.cyl(0,0,0,.26,.3,.17,10,SCARF); });
-const scarf=[]; { let parent=body; for(let i=0;i<5;i++){ const s=part(parent, i?0:.13, i?0:1.66, i?-.17:-.26, k=>k.box(0,0,-.09,.19-i*.018,.05,.2,i%2?'#ffd07a':SCARF)); scarf.push(s); parent=s; } }
+const scarf=[]; { let parent=body; for(let i=0;i<(CITY?0:5);i++){ const s=part(parent, i?0:.13, i?0:1.66, i?-.17:-.26, k=>k.box(0,0,-.09,.19-i*.018,.05,.2,i%2?'#ffd07a':SCARF)); scarf.push(s); parent=s; } }
 const limb=(x,y,isArm)=>{ const top=part(body,x,y,0,k=>{ if(isArm) k.cyl(0,-.17,0,.095,.08,.36,7,COAT); else k.cyl(0,-.21,0,.13,.1,.44,7,'#4a4458'); });
   const low=part(top,0,isArm?-.34:-.42,0,k=>{ if(isArm){ k.cyl(0,-.13,0,.08,.065,.28,7,COAT); k.ball(0,-.32,0,.085,SKIN); } else { k.cyl(0,-.17,0,.1,.085,.36,7,'#4a4458'); k.box(0,-.38,.06,.2,.15,.33,'#8a5533'); } });
   return [top,low]; };
 const armL=limb(-.38,1.52,true), armR=limb(.38,1.52,true), legL=limb(-.16,.88,false), legR=limb(.16,.88,false);
+
+const CARS = ['#ff4f87','#19c6c6','#ffd23f','#f4f4f8','#e2382f','#7b5cff','#ff8a2a','#2b2b3c'];
+const traffic = Array.from({length:CITY?14:0},(_,i)=>{
+  const col=CARS[i%8], open=i%3!==2, lane=[10.8,14.2,-10.8,-14.2][i%4];
+  const g=part(scene,0,0,0,k=>{
+    k.box(0,.55,0,1.9,.55,4.3,col); k.box(0,.88,1.45,1.8,.16,1.3,col); k.box(0,.88,-1.55,1.8,.16,1,col);
+    k.box(0,1.12,.72,1.6,.55,.08,'#9fe3ff',[-.45,0,0]);
+    if(open){ for(const x of [-.42,.42]) k.box(x,1.02,-.45,.6,.5,.18,'#f3e2c8'); k.ball(-.42,1.45,-.15,.24,'#c98e66'); k.box(-.42,1.62,-.18,.46,.14,.46,'#3a2a22'); }
+    else { k.box(0,1.25,-.35,1.7,.65,1.9,'#9fe3ff'); k.box(0,1.62,-.4,1.75,.12,1.7,col); }
+    for(const x of [-.95,.95]) for(const z of [-1.35,1.35]){ k.cyl(x,.38,z,.38,.38,.28,10,'#1d1c24',[0,0,Math.PI/2]); k.cyl(x*1.17,.38,z,.18,.18,.04,8,'#dfe3ea',[0,0,Math.PI/2]); }
+    for(const x of [-.6,.6]){ k.box(x,.62,2.17,.38,.18,.06,'#fff6c0'); k.box(x,.62,-2.17,.38,.16,.06,'#ff2a3c'); }
+  });
+  return {g, lane, dir:lane<0?1:-1, speed:7+(i%5)*1.6, off:i*23};
+});
+const walkers = Array.from({length:CITY?10:0},(_,i)=>{
+  const shirt=CARS[(i*3)%8], lane=(i%2?1:-1)*(17.3+(i%3)*.7);
+  const g=part(scene,0,0,0,k=>{ for(const x of [-.14,.14]) k.cyl(x,.4,0,.09,.09,.8,6,i%3?'#2f3a5a':'#c98e66'); k.cyl(0,1.12,0,.24,.3,.68,8,shirt); k.ball(0,1.72,0,.24,i%2?'#c98e66':'#8a5a3c'); k.ball(0,1.86,-.05,.25,i%4?'#2d211c':'#e8b64c',.14,.25); });
+  return {g, lane, dir:i%4<2?1:-1, speed:1+(i%3)*.3, off:i*17};
+});
+function cityLife(time){
+  for(const list of [traffic,walkers]) for(const c of list){
+    const span=170, z=pos.z+35-(((c.off+(pos.z)-c.dir*time*c.speed)%span)+span)%span, x=pathX(z)+c.lane*SEC;
+    c.g.position.set(x,list===walkers?Math.abs(Math.sin(time*6+c.off))*.06:0,z);
+    c.g.rotation.y=c.dir>0?Math.atan(pathDX(z)):Math.atan(pathDX(z))+Math.PI;
+  }
+}
 
 const beacon=(()=>{ const k=new Kit(); k.cyl(0,.22,0,.3,.001,.44,4,'#ffc93c'); k.cyl(0,-.22,0,.001,.3,.44,4,'#f2a72b'); const m=new THREE.Mesh(k.geometry(), new THREE.MeshLambertMaterial({vertexColors:true, emissive:0x8a5a00})); m.scale.setScalar(.75); scene.add(m); return m; })();
 
@@ -1769,7 +1947,7 @@ $('library').onclick=e=>{
   if(a==='del'){ if(b.dataset.sure){ topics=topics.filter(x=>x!==t); if(activeId===t.id) activeId=null; save(); endTour(); refreshSigns(); sync(); library(); } else { b.dataset.sure=1; b.textContent='Really delete?'; b.classList.add('warm'); } }
 };
 
-const ZC = ZONES.map(z=>z.top==='#131c48'?'#5568b8':z.fol);
+const ZC = ZONES.map((z,i)=>CITY ? (i===9?'#5b4fc0':z.fl[i%2]) : z.top==='#131c48'?'#5568b8':z.fol);
 const spotsAt = loc => [0,1,2].map(n=>spotOf(loc,n)).filter(s=>occ.has(s));
 function drawMap(){
   const q=$('search').value.trim().toLowerCase().replace(/^#/,'');
@@ -1891,6 +2069,7 @@ addEventListener('keydown',e=>{
   if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
   if(tour){ if(k===' ') reveal(); else if(k==='1') mark(true); else if(k==='2') mark(false); else if(k==='arrowright'||k==='d') step(1); else if(k==='arrowleft'||k==='a') step(-1); return; }
   if(k==='a'||k==='arrowleft') goTo(current-1); else if(k==='d'||k==='arrowright') goTo(current+1);
+  else if(k===' '||k==='j') jump(); else if(k==='r') roll(); else if(k==='z') crawl(); else if(k==='e') interact();
   else if(k==='b') $('bBuild').click(); else if(k==='m') $('bMap').click(); else if(k==='c') toggleCam();
   else keys.add(k);
 });
@@ -1932,6 +2111,479 @@ cv.addEventListener('wheel',e=>{ if(orbit) return; e.preventDefault(); if(tour) 
   targetZ=clamp(targetZ-e.deltaY*.025, standZ(N), standZ(1)); fromTarget(); },{passive:false});
 addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
 
+/* ================= INTERACTIONS, POWERS, WILDLIFE ================= */
+const fxMat = new THREE.MeshBasicMaterial({vertexColors:true, toneMapped:false});
+const fxGeo = new Map();
+function fxShape(type,col){
+  const key=type+col; let g=fxGeo.get(key);
+  if(!g){ const k=new Kit();
+    if(type==='leaf') k.box(0,0,0,.34,.04,.2,col,[0,.5,.2]);
+    else if(type==='note'){ k.ball(0,0,0,.13,col,.1); k.box(.11,.22,0,.035,.42,.035,col); k.box(.2,.4,0,.18,.07,.035,col); }
+    else if(type==='heart'){ k.ball(-.08,.05,0,.11,col); k.ball(.08,.05,0,.11,col); k.cyl(0,-.1,0,.16,.001,.2,6,col); }
+    else if(type==='star'){ k.box(0,0,0,.34,.07,.07,col); k.box(0,0,0,.07,.34,.07,col); k.box(0,0,0,.2,.06,.06,col,[0,0,.78]); k.box(0,0,0,.2,.06,.06,col,[0,0,-.78]); }
+    else if(type==='coin') k.cyl(0,0,0,.14,.14,.04,10,col,[Math.PI/2,0,0]);
+    else if(type==='paper') k.box(0,0,0,.26,.32,.02,col);
+    else if(type==='feather') k.ball(0,0,0,.18,col,.03,.06);
+    else k.ball(0,0,0,.12,col);
+    g=k.geometry(); fxGeo.set(key,g); }
+  return g;
+}
+// [shape, colours, count, motion]
+const FX = {
+  petals:['leaf',['#ffc2d6','#fff0f5','#f27fa8'],30,'burst'],
+  sweep:['leaf',['#d9772b','#c9a227','#7fa33a','#b5482f'],36,'sweep'], leaves:['leaf',['#6fae4c','#c9a227','#8fc265'],26,'burst'],
+  water:['drop',['#6fd0ff','#b8ecff','#3fa9e8'],40,'spray'], splash:['drop',['#6fd0ff','#e8fbff'],34,'burst'],
+  notes:['note',['#ff4f9a','#7b5cff','#ffb020','#22c3b5'],14,'rise'], hearts:['heart',['#ff5c8a','#ff8fb0'],10,'rise'],
+  bubbles:['drop',['#dff8ff','#ffd6f2','#e6e0ff'],24,'rise'], smoke:['drop',['#d9d6d0','#b9b6b0','#ebe8e2'],20,'rise'],
+  fire:['drop',['#ff5a1f','#ff9d1f','#ffd83a'],34,'rise'], sparks:['star',['#ffe45c','#ffffff','#7fe8ff'],26,'burst'],
+  stars:['star',['#ffd23f','#c9b8ff','#9ff0ff'],16,'orbit'], coins:['coin',['#ffd23f','#f2a72b'],22,'burst'],
+  confetti:['paper',['#ff4f87','#19c6c6','#ffd23f','#7b5cff','#ff8a2a'],38,'burst'], papers:['paper',['#fffaf0','#e8e2d0'],16,'burst'],
+  snow:['drop',['#ffffff','#e6f4ff'],40,'burst'], dust:['drop',['#c8a878','#a98a60','#dcc39a'],28,'burst'],
+  crumbs:['drop',['#c8842f','#e8b35a','#8a5a2a'],24,'burst'], feathers:['feather',['#ffffff','#cfd6e0','#e8d9b0'],16,'burst'],
+};
+const parts3 = [];
+function emit(name,x,y,z,toward){
+  const [shape,cols,n,motion]=FX[name]||FX.stars;
+  for(let i=0;i<n;i++){
+    const m=new THREE.Mesh(fxShape(shape,cols[i%cols.length]),fxMat), a=Math.random()*TAU, r=Math.random();
+    const p={m,motion,t:-(motion==='rise'||motion==='spray'?Math.random()*1.3:0),life:2.4+r*.8,a,spin:(Math.random()-.5)*9};
+    if(motion==='sweep'){ p.sx=x+Math.cos(a)*(1.2+r*2.2); p.sz=z+Math.sin(a)*(1.2+r*2.2); p.ex=toward[0]+(Math.random()-.5)*.8; p.ez=toward[1]+(Math.random()-.5)*.8; p.lift=Math.random()*.35; p.life=4.2; m.position.set(p.sx,.14,p.sz); }
+    else if(motion==='rise'){ p.x=x+(Math.random()-.5)*1.6; p.y=y*.6+Math.random()*.6; p.z=z+(Math.random()-.5)*1.6; p.vy=.9+r; }
+    else if(motion==='spray'){ p.x=x; p.y=y*.8; p.z=z; p.vx=(toward[0]-x)*.6+Math.cos(a)*r; p.vz=(toward[1]-z)*.6+Math.sin(a)*r; p.vy=1.5+r*2; }
+    else if(motion==='orbit'){ p.x=x; p.y=.6+r*y; p.z=z; p.rad=1.4+Math.random()*1.2; }
+    else { p.x=x; p.y=y*(.5+r*.4); p.z=z; p.vx=Math.cos(a)*(1+r*2.4); p.vz=Math.sin(a)*(1+r*2.4); p.vy=2+Math.random()*3.5; }
+    if(motion!=='sweep') m.position.set(p.x,p.y,p.z);
+    m.visible=p.t>=0; scene.add(m); parts3.push(p);
+  }
+}
+function stepFx(dt){
+  for(let i=parts3.length-1;i>=0;i--){
+    const p=parts3[i]; p.t+=dt; if(p.t<0) continue;
+    const m=p.m; m.visible=true;
+    if(p.t>p.life){ scene.remove(m); parts3.splice(i,1); continue; }
+    if(p.motion==='sweep'){ const k=smooth((p.t-.25)/1.9); m.position.set(p.sx+(p.ex-p.sx)*k, .14+p.lift*k+Math.sin(k*Math.PI)*.45, p.sz+(p.ez-p.sz)*k); m.rotation.y=p.a+k*p.spin; }
+    else if(p.motion==='rise'){ p.y+=p.vy*dt; m.position.set(p.x+Math.sin(p.t*3+p.a)*.25,p.y,p.z); m.rotation.y=p.t*2+p.a; }
+    else if(p.motion==='orbit'){ const a=p.a+p.t*2.4; m.position.set(p.x+Math.cos(a)*p.rad, p.y+Math.sin(p.t*3+p.a)*.25, p.z+Math.sin(a)*p.rad); m.rotation.z=p.t*3; }
+    else { p.vy-=8*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.z+=p.vz*dt; if(p.y<.12){ p.y=.12; p.vx*=.8; p.vz*=.8; p.vy=0; } m.position.set(p.x,p.y,p.z); if(p.y>.13){ m.rotation.x+=p.spin*dt; m.rotation.z+=p.spin*.6*dt; } }
+    m.scale.setScalar(smooth((p.life-p.t)/.5)*.99+.01);
+  }
+}
+
+/* ---- synth sounds, no files ---- */
+let audio=null, muted=false, noiseBuf=null;
+const wake = () => { try{ audio ||= new (window.AudioContext||window.webkitAudioContext)(); if(audio.state==='suspended') audio.resume(); }catch{} };
+addEventListener('pointerdown',wake); addEventListener('keydown',wake);
+function tone(f,at,dur,type='sine',vol=.12,to){
+  const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+at;
+  o.type=type; o.frequency.setValueAtTime(f,t); if(to) o.frequency.exponentialRampToValueAtTime(to,t+dur);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t+dur+.05);
+}
+function noise(at,dur,freq,vol=.2){
+  if(!noiseBuf){ noiseBuf=audio.createBuffer(1,audio.sampleRate,audio.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+  const s=audio.createBufferSource(), f=audio.createBiquadFilter(), g=audio.createGain(), t=audio.currentTime+at;
+  s.buffer=noiseBuf; f.type='bandpass'; f.frequency.value=freq; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f).connect(g).connect(audio.destination); s.start(t); s.stop(t+dur);
+}
+const SND = {
+  chime:()=>[660,880,1175].forEach((f,i)=>tone(f,i*.12,.5)), bell:()=>[0,.55].forEach(t=>{tone(523,t,.9,'sine',.14); tone(1406,t,.5,'sine',.05);}),
+  drum:()=>[0,.22,.44,.8].forEach(t=>{tone(150,t,.18,'sine',.3,55); noise(t,.08,900,.12);}), tune:()=>[523,659,784,659,880,784].forEach((f,i)=>tone(f,i*.17,.28,'triangle',.14)),
+  chirp:()=>[0,.18,.5].forEach(t=>tone(2100,t,.12,'sine',.1,3400)), growl:()=>{tone(95,0,.8,'sawtooth',.12,62); tone(140,.1,.6,'square',.05,90);},
+  splash:()=>[0,.18,.4].forEach(t=>noise(t,.35,1600,.18)), swish:()=>[0,.5,1,1.5].forEach(t=>noise(t,.28,3200,.14)),
+  motor:()=>{ for(let i=0;i<14;i++) tone(70+i*7,i*.09,.11,'sawtooth',.07); }, honk:()=>[0,.3].forEach(t=>{tone(370,t,.22,'square',.07); tone(466,t,.22,'square',.07);}),
+  zap:()=>[0,.14,.28,.6].forEach(t=>tone(1400,t,.12,'sawtooth',.07,120)), pop:()=>[0,.2,.33,.7].forEach(t=>tone(420,t,.09,'sine',.16,1200)),
+  knock:()=>[0,.25,.5].forEach(t=>{tone(220,t,.09,'square',.1,110); noise(t,.06,2400,.14);}), munch:()=>[0,.3,.6,.9].forEach(t=>noise(t,.12,700,.3)),
+  whoosh:()=>{noise(0,.7,500,.22); tone(200,0,.7,'sine',.05,700);},
+};
+const sound = n => { if(audio && !muted) try{ SND[n]?.(); }catch{} };
+
+/* ---- what every object does: first matching rule wins. [words, what happens, effect, sound, object motion, your move] ---- */
+const RULES = `
+leaf rake|You rake the leaves into a neat pile|sweep|swish|sway|sweep
+yard broom|You sweep the path clean|sweep|swish|sway|sweep
+leaf blower|You blast the leaves into a heap|sweep|motor|shake|reach
+lawn mower|You push the mower and grass flies|leaves|motor|drive|push
+shears|secateurs|You snip the hedge and clippings fly|leaves|knock|shake|reach
+spade|trowel|hoe\\b|You dig and toss up the soil|dust|knock|tip|strike
+digging fork|You fork over the earth|dust|knock|tip|strike
+snow shovel|snowplough|Snow flies everywhere|snow|swish|tip|sweep
+pickaxe|sledge|claw hammer|jackhammer|mallet|hatchet|axe|You strike hard and chips fly|dust|knock|shake|strike
+watering can|hose|sprinkler|drinking tap|pump\\b|You give everything a good watering|water|splash|tip|reach
+fountain|water wheel|bird bath|temizu|shishi|rain barrel|stone water|trough|bathtub|You splash in the water|splash|splash|bob|reach
+well\\b|You toss a coin in and make a wish|coins|chime|sway|reach
+hydrant|You open the hydrant and water gushes out|water|splash|shake|reach
+toy (robot|soldier|drum|sailboat|aeroplane|tower|blocks)|teddy|matryoshka|jack in|spinning top|yo-yo|kendama|bilboquet|pinwheel|hula|skipping|glove puppet|puppet|marble run|snow globe|bamboo copter|paper boat|paper fortune|otedama|menko|rubik|domino|giant dice|puzzle|ninja star|You play with it|confetti|pop|hop|play
+rocking horse|spring rider|rocking chair|cradle|You climb on and rock back and forth|stars|chime|sway|ride
+slide|seesaw|merry|roundabout|ferris|swing|hammock|monkey bars|zip|You hop on and have a ride|confetti|whoosh|sway|ride
+trampoline|You bounce sky high|stars|pop|squash|bounce
+basketball|volleyball|tetherball|football|rugby|cricket|tennis|baseball|bowling|skittles|golf|hockey|shuttlecock|croquet|curling|dartboard|archery|elven bow|ping pong|pool table|You take your shot and score|confetti|knock|shake|kick
+punching|boxing|sumo|You throw a flurry of punches|dust|drum|sway|strike
+dumbbell|kettlebell|barbell|You lift the weights|sparks|drum|hop|cheer
+surfboard|kayak|jet ski|hydrofoil|You ride the wave|splash|splash|sway|ride
+skate|unicycle|bicycle|penny farthing|vespa|motorbike|rickshaw|tricycle|go-kart|golf cart|scooter|sled|skis|stilts|pogo|You hop on and go for a spin|dust|whoosh|drive|ride
+fire engine|ambulance|police|You switch on the siren|sparks|honk|shake|ride
+car\\b|taxi|bus\\b|truck|van\\b|tractor|harvester|bulldozer|excavator|forklift|roller|resurfacer|float|hot rod|hovercraft|rover|You climb aboard, honk and rev the engine|smoke|honk|drive|ride
+locomotive|tram|monorail|handcar|mine cart|wagon|carriage|cable car|You ride along as it chugs|smoke|motor|drive|ride
+rocket|jetpack|flying saucer|drone|biplane|airliner|helicopter|glider|zeppelin|seaplane|parachute|balloon|autogyro|flying carpet|You take off into the sky|smoke|whoosh|fly|ride
+boat|gondola|galleon|longship|catamaran|submarine|steamer|submersible|You sail off and spray flies|splash|splash|sway|ride
+chess|shogi|mahjong|go board|You make a clever move|stars|knock|hop|reach
+grand piano|upright piano|violin|guitar|harp\\b|shamisen|You play a lovely tune|notes|tune|sway|play
+trumpet|tuba|horn|saxophone|clarinet|flute|bagpipes|accordion|organ|You blow a big fanfare|notes|tune|squash|play
+drum|bongo|cymbal|tambourine|maracas|gong|xylophone|You beat out a rhythm|notes|drum|squash|strike
+gramophone|radio|music|metronome|phonograph|treble|sheet|conductor|ballerina|The music starts and you dance|notes|tune|spin|dance
+bell|chime|You ring it loud and clear|stars|bell|sway|strike
+lantern|lamp|light bulb|spotlight|candelabra|chochin|beacon|lighthouse|traffic light|firefly|moth lamp|You light it up|stars|chime|pulse|point
+fire|brazier|barbecue|chimenea|forge|hibachi|burner|grill|stove|You stoke the fire and it blazes|fire|swish|pulse|reach
+popcorn|Popcorn bursts everywhere|confetti|pop|shake|eat
+gumball|vending|cash machine|parcel|pachinko|arcade|claw|fortune wheel|slot|You press the button and get a prize|coins|chime|shake|reach
+ice cream|ice lolly|soda|lemonade|juice|drink|cocktail|milk bottle|cider|canteen|You take a cool sip|bubbles|pop|hop|eat
+teapot|kettle|teacup|coffee|matcha|tea set|enamel mug|sake|gravy|You brew and sip something warm|smoke|chime|tip|eat
+apple|banana|melon|pineapple|grape|strawberry|lemon|orange half|cherr|pear|carrot|broccoli|corn cob|aubergine|peas|onion|pepper\\b|chilli|garlic|fig|You pick it and take a bite|crumbs|munch|squash|eat
+cake|cupcake|doughnut|pretzel|croissant|bread|cheese wedge|hamburger|pizza|hot dog|taco|fries|lolli|candy|sweet|chocolate|honey pot|jam|cereal|pancake|waffle|sushi|ramen|dumpling|egg|spaghetti|taiyaki|gingerbread|jelly|pie\\b|macaron|sandwich|risotto|mochi|senbei|toast|You tuck in. Delicious|crumbs|munch|hop|eat
+whisk|rolling pin|knife|spoon|colander|salt|mill|mixing|scales|toaster|blender|mixer|grater|ladle|spatula|corkscrew|opener|measuring|churn|pan\\b|pot\\b|juicer|meat|You start cooking|smoke|knock|shake|reach
+microscope|telescope|binocular|magnif|periscope|spectacles|sextant|goggles|vr headset|bird watching|You take a close look and spot something|stars|chime|pulse|look
+rocket|planet|solar|comet|asteroid|star chart|armillary|orbit|moon|sundial|You watch the heavens turn|stars|chime|spin|point
+tesla|plasma|van de graaff|laser|fusion|cyclotron|generator|battery|solar panel|antenna|satellite|electron|lightning|You power it up and sparks crackle|sparks|zap|pulse|reach
+flask|beaker|test tube|petri|bunsen|distiller|centrifuge|cauldron|potion|alchemist|You mix an experiment and it fizzes|bubbles|pop|shake|reach
+computer|laptop|server|floppy|calculator|typewriter|telegraph|morse|switchboard|telephone|phone|walkie|game controller|oscilloscope|punch card|tape|You tap away and it beeps back|sparks|zap|shake|reach
+camera|projector|clapper|theatre|mask|director|curtain|Action! You strike a pose|confetti|pop|hop|dance
+easel|palette|paint|brush|ink|pencil|quill|chalkboard|calligraphy|You paint a bright splash|confetti|swish|sway|play
+book|scroll|map|desk|school|exam|globe|abacus|periodic|bureau|library|shelf|notice|poster|sandwich board|postcard|newspaper|mailbox|post box|envelope|ema |omikuji|You read and learn something|papers|swish|hop|look
+clock|watch|hourglass|timer|metronome|You wind it and time ticks|stars|bell|sway|reach
+sofa|armchair|chair|bench|deckchair|bed|cot|stool|throne|seat|sleeping|bistro|picnic table|dining|hamper|You sit back and take a rest|hearts|chime|squash|sit
+tent|cabin|shed|kennel|gazebo|hide|house|barn|coop|hut|shelter|conservatory|booth|kiosk|stall|stand\\b|cart|You step up and look around|stars|chime|squash|point
+washing|vacuum|fan\\b|refrigerator|television|sewing|wheel|loom|iron|drill|saw|grindstone|wrench|vice|anvil|roller|cogwheel|spring|mixer|press|winch|propeller|turbine|windmill|windpump|You set it going and it whirrs|sparks|motor|spin|reach
+dragon|hydra|serpent|kraken|griffin|bone|minotaur|cyclops|golem|gargoyle|medusa|treant|It roars awake|fire|growl|shake|cheer
+phoenix|unicorn|centaur|mermaid|ghost|fairy|wizard|magic|crystal|genie|rune|portal|mirror gate|enchanted|fallen star|orb|wand|spell|oracle|beanstalk|Magic swirls all around you|stars|chime|hop|cheer
+sword|excalibur|armour|shield|helm|katana|samurai|trident|catapult|siege|castle|portcullis|centurion|cannon|fencing|You strike a heroic pose|sparks|bell|shake|cheer
+chest|gold|diamond|crown|chalice|treasure|safe|trophy|podium|coin|maneki|lucky cat|You find treasure|coins|chime|hop|cheer
+pyramid|sphinx|pharaoh|obelisk|canopic|scarab|column|temple|henge|easter|moai|trojan|amphora|statue|torii|pagoda|arch|gate|door|fence|trellis|You explore its old secrets|dust|bell|squash|point
+heron|flamingo|swan|pelican|kingfisher|penguin|puffin|seagull|egret|peacock|toucan|macaw|robin|hummingbird|crow|woodpecker|owl|vulture|quail|swallow|albatross|stork|cormorant|ostrich|kiwi bird|hornbill|turkey|duck|rooster|The bird flaps up and calls to you|feathers|chirp|flap|pet
+butterfly|dragonfly|bee\\b|ladybird|beetle|mantis|grasshopper|ant\\b|caterpillar|spider|snail|scorpion|cicada|wasp|centipede|weevil|bat\\b|You watch the little creature flit about|leaves|chirp|flit|look
+fish|whale|dolphin|shark|octopus|squid|jelly|seahorse|ray\\b|eel|nautilus|crab|lobster|shrimp|clam|conch|coral|urchin|turtle|carp|walrus|seal|otter|platypus|narwhal|sea |mudskipper|cuttlefish|starfish|koi|It splashes and swims for you|splash|splash|swim|pet
+lion|tiger|bear|wolf|leopard|cheetah|crocodile|alligator|cobra|rhino|hippo|elephant|bison|moose|boar|gorilla|It roars and you roar back|dust|growl|pounce|cheer
+horse|donkey|camel|llama|yak|cow|carthorse|reindeer|You climb on its back for a ride|hearts|growl|trot|ride
+deer|stag|giraffe|zebra|kangaroo|koala|panda|monkey|orangutan|lemur|sloth|sheep|pig|goat|dog|cat|hare|mouse|hedgehog|squirrel|raccoon|badger|skunk|anteater|armadillo|porcupine|meerkat|fox|warthog|ram\\b|mole|chipmunk|hamster|frog|tadpole|axolotl|chameleon|iguana|gecko|tortoise|newt|lizard|beaver|You pet it and it hops with joy|hearts|chirp|pounce|pet
+rope|carabiner|climbing|ladder|scaffold|tower|wall|You climb up to the top|stars|whoosh|squash|bounce
+flower|planter|bonsai|ikebana|blossom|tree|willow|oak|pine|maple|bamboo|rose|toadstool|mushroom|palm|cactus|pumpkin|wheat|hay|sheaf|wreath|frame|wigwam|You shake it and petals drift down|leaves|swish|shake|reach
+flag|banner|maypole|kite|windsock|koinobori|pennant|weathervane|weathercock|parasol|umbrella|You give it a wave and it flutters|confetti|whoosh|sway|cheer
+bin|skip|bank|compost|barrel|crate|sack|drum|box|You drop something in with a clatter|papers|knock|shake|reach
+`.trim().split('\n').map(l=>{ const p=l.split('|'), [msg,fx,snd,anim,pose]=p.slice(-5); return {re:new RegExp('\\b(?:'+p.slice(0,-5).join('|')+')(?:es|s)?(?![a-z])','i'),msg,fx,snd,anim,pose}; });
+// objects that need their own action
+const OWN = new Map(`
+Clapperboard|Action! You snap the clapper|confetti|knock|squash|dance
+Geisha Comb|You comb and style your hair|petals|chime|sway|reach
+Anchor|You drop anchor with a great splash|splash|bell|tip|reach
+Cloisonne Vase|You arrange flowers in the vase|petals|chime|spin|reach
+Rhinoceros|It snorts and charges in a circle|dust|growl|pounce|cheer
+Hippopotamus|It yawns hugely and splashes you|splash|growl|squash|cheer
+Tugboat|You toot the horn and tow away|smoke|honk|drive|ride
+Speedboat|You open the throttle and fly over the waves|splash|motor|drive|ride
+Fishing Trawler|You haul in a net full of fish|splash|splash|sway|reach
+Kimono Rack|You try on a kimono and twirl|petals|chime|sway|dance
+Arched Bridge|You cross over the bridge|dust|knock|bob|bounce
+Covered Bridge|You clatter across the old boards|dust|knock|shake|bounce
+Drawbridge|You winch the bridge down with a thud|dust|knock|tip|reach
+Spectrometer Prism|You split light into a rainbow|confetti|chime|spin|point
+Magnifying Glass|You peer closer at a tiny clue|stars|chime|pulse|look
+Galvanised Bucket|You tip it and slosh water out|water|splash|tip|reach
+Balance Gyroscope|You set it spinning on its axis|sparks|whoosh|spin|reach
+Birdhouse|You peek in and a chick chirps|feathers|chirp|shake|look
+Hanging Basket Post|You water the trailing flowers|water|splash|sway|reach
+Zen Rock Ring|You sit still and breathe calmly|bubbles|chime|pulse|sit
+Thumbtack|You pin your note up firmly|papers|knock|squash|strike
+Molecule Model|You twist the atoms into a new shape|stars|pop|spin|play
+Atom Model|You send the electrons whizzing|sparks|zap|spin|point
+Horseshoe Magnet|Metal bits fly in and stick|coins|zap|shake|reach
+Padlock|You snap it shut with a click|sparks|knock|shake|reach
+Old Key|You turn the key and something unlocks|sparks|knock|spin|reach
+First Aid Kit|You patch yourself up and feel great|hearts|chime|hop|reach
+Anglerfish|Its lure glows and it snaps|bubbles|splash|swim|point
+Haystack Fork|You toss hay high into the air|sweep|swish|sway|sweep
+Threshing Flail Rack|You thresh the grain and chaff flies|dust|knock|shake|strike
+Crossed Trekking Poles|You grab the poles and stride out|dust|knock|sway|push
+Skis and Poles|You push off and swoosh downhill|snow|whoosh|drive|push
+Swordfish|It leaps and fences with its bill|splash|splash|swim|cheer
+Sensu Screen|You slide the screen and petals appear|petals|swish|sway|reach
+Bookshelf|You pull out a book and read|papers|swish|shake|look
+Pipe Stack|You tap the pipes and they ring|notes|bell|shake|strike
+Megaphone|You shout and it booms across the street|notes|honk|pulse|cheer
+Lifeboat on Davits|You lower the lifeboat to the water|splash|splash|sway|reach
+Peppermill|You grind some pepper and sneeze|dust|knock|spin|reach
+Pepper Mill|You grind a twist of pepper|dust|knock|spin|reach
+Salt and Pepper|You shake seasoning everywhere|snow|swish|shake|reach
+Knitting Basket|You knit a few rows of a scarf|hearts|knock|sway|play
+Yarn Basket|You unroll a bright ball of yarn|confetti|swish|shake|play
+Thread Spool|You wind the thread round and round|confetti|swish|spin|play
+Campfire Ring|You light the campfire and warm your hands|fire|swish|pulse|reach
+Firewood Stack|You gather an armful of logs|dust|knock|shake|reach
+3D Printer|It builds a tiny model layer by layer|sparks|motor|shake|look
+Garden Gnome|The gnome winks and does a jig|stars|chirp|hop|dance
+Space Station Module|You float in zero gravity|stars|whoosh|fly|ride
+DNA Helix|You unwind the double helix|bubbles|chime|spin|point
+Heart Model|You feel it beat: thump, thump|hearts|drum|pulse|reach
+Brain Model|A bright idea sparks|sparks|zap|pulse|point
+Lung Model|You take a deep breath in and out|bubbles|whoosh|pulse|cheer
+Ear Model|You cup your ear and listen|notes|chime|pulse|look
+Anatomical Eye|It blinks and follows you|stars|pop|squash|look
+Skeleton Display|The skeleton rattles and waves|stars|knock|shake|dance
+Neuron Sculpture|A signal races along the neuron|sparks|zap|shake|point
+Red Blood Cell|You send oxygen on its way|bubbles|pop|spin|point
+Virus Particle|You scrub it away with soap|bubbles|swish|shake|sweep
+Bacterium Model|It wriggles and splits in two|bubbles|pop|squash|look
+Smartphone|You snap a selfie|confetti|pop|hop|dance
+Welding Tanks|You strike an arc and weld|sparks|zap|shake|reach
+Giant Tooth|You brush it until it sparkles|bubbles|swish|shake|sweep
+Astronaut Suit|You suit up and moonwalk|stars|whoosh|hop|dance
+Twin Cherries|You pop the cherries in your mouth|crumbs|munch|squash|eat
+Watermelon Slice|You take a juicy bite|splash|munch|squash|eat
+Lollipop|You give it a long lick|hearts|pop|spin|eat
+Kingcrab Shell Spire|You knock on the shell and it echoes|bubbles|knock|shake|strike
+Parking Meter|You feed it a coin and it ticks|coins|chime|shake|reach
+Skateboard Ramp|You drop in and pull a trick|dust|whoosh|sway|bounce
+Railway Crossing|The barrier drops and the bell clangs|smoke|bell|tip|point
+Level Crossing Hut|You pull the lever to close the line|smoke|bell|shake|reach
+Road Barrier|You raise the barrier to pass|dust|knock|tip|reach
+Roadwork Barrier|You shift the barrier and get to work|dust|knock|shake|push
+Sandcastle|You pat on a new turret|dust|swish|squash|pet
+Toddler Sandpit|You dig about in the sand|dust|swish|shake|pet
+Barometer|You tap the glass to check the weather|water|knock|shake|look
+Weather Station|You read the wind and a shower blows in|water|whoosh|spin|look
+Weather Vane Arrow Pole|You spin the arrow to find the wind|leaves|whoosh|spin|point
+Ammonite Fossil|You brush away dust from the fossil|dust|swish|shake|pet
+Stopwatch|You click it and race the clock|sparks|knock|pulse|play
+Referee Whistle|You blow the whistle: foul!|notes|chirp|shake|point
+Hard Hat|You pop on the hat and get building|dust|knock|hop|cheer
+Scarecrow|You shoo the crows from the scarecrow|feathers|chirp|sway|cheer
+Ship Funnel|It blasts a deep horn and puffs steam|smoke|honk|squash|point
+Robot Arm|The arm picks you up a gift|sparks|motor|sway|reach
+Wooden Beehive|Bees swirl out and you collect honey|leaves|chirp|shake|look
+Mercury Thermometer|You take your temperature|fire|chime|pulse|look
+Hitching Rail|You tie up your horse and hop the rail|dust|knock|shake|bounce
+Ruler and Set Square|You draw a perfect triangle|papers|swish|sway|play
+Seismograph|You stamp and the needle jumps|dust|drum|shake|kick
+Pufferfish|It puffs up into a spiky ball|bubbles|pop|squash|point
+Jellyfish|It pulses and glows as it drifts|bubbles|splash|swim|look
+Angelfish|It glides round in a graceful loop|bubbles|splash|swim|look
+Clownfish Anemone|The clownfish darts out to greet you|bubbles|splash|swim|pet
+Geta Sandals|You clip-clop about in them|petals|knock|hop|dance
+Toasting Marshmallow Stick|You toast a gooey marshmallow|fire|swish|tip|eat
+Compass Binnacle|You take a bearing from the ship's compass|stars|bell|spin|look
+Pocket Compass|You turn until the needle points north|stars|chime|spin|look
+Syringe|You give a quick careful jab|water|pop|squash|reach
+Baby Pram|You rock the pram and hum a lullaby|notes|tune|sway|push
+Daruma Doll|You paint its eye and make a wish|petals|chime|sway|reach
+Paper Clip|You clip your papers together|papers|knock|squash|reach
+Chain Bollards|You hop over the chain|dust|knock|shake|bounce
+Toy Building Blocks|You stack the blocks and topple them|confetti|knock|tip|play
+Diving Helmet|You put it on and take a dive|bubbles|splash|hop|cheer
+Snowshoe Pair|You strap them on and crunch through snow|snow|knock|hop|push
+Walking Boot|You lace up and stomp off|dust|knock|hop|kick
+Hiking Backpack|You shoulder the pack for a hike|dust|swish|hop|push
+Goldfish Scooping Tub|You scoop up a goldfish|splash|splash|shake|pet
+Street Utility Cabinet|You flip the switch and the street hums|sparks|zap|shake|reach
+Garden Wheelbarrow|You wheel a load of soil along|dust|knock|drive|push
+Wheelchair|You wheel along at speed|dust|whoosh|drive|ride
+Signal Semaphore|You swing the signal arm to go|smoke|bell|tip|point
+Toolbox|You rummage and pick the right tool|sparks|knock|shake|reach
+Wooden Bird Table|You scatter seeds and birds swoop in|feathers|chirp|shake|reach
+Trail Signpost|You check which way to go|leaves|chime|shake|point
+Origami Crane|You pull its tail and the wings flap|petals|chirp|flap|play
+Wardrobe|You swing open the doors and dress up|confetti|knock|squash|dance
+Hooped Bike Rack|You lock up your bike|sparks|knock|shake|reach
+Pinecone Sculpture|You give it a tap and seeds scatter|leaves|knock|spin|reach
+Duckling Line|The ducklings waddle after you|feathers|chirp|trot|pet
+Medicine Capsule|You take your vitamin and feel strong|stars|pop|spin|cheer
+Washboard Tub|You scrub the washing in suds|bubbles|swish|shake|play
+Life Ring Post|You throw the life ring|splash|whoosh|spin|reach
+Shipping Containers|You clang open the container doors|papers|knock|shake|reach
+Harbour Buoy|It bobs and clangs on the swell|splash|bell|sway|point
+Harbour Bollard|You loop a mooring rope round it|splash|knock|shake|reach
+Fishing Rod Creel|You cast a line and catch a fish|splash|whoosh|tip|strike
+Kokeshi Doll|The doll nods her head to you|petals|chime|sway|pet
+Standing Mirror|You admire yourself and strike a pose|stars|chime|pulse|dance
+Porcelain Jar|You lift the lid and fireflies drift out|stars|chime|shake|look
+Grain Scoop Scale|You weigh out a scoop of grain|dust|knock|sway|reach
+Weighing Beam Scale|You balance the weights on the beam|coins|knock|sway|reach
+Dress Mannequin|You pin a ribbon on the new outfit|confetti|swish|spin|play
+Airship Mooring Mast|You signal the airship to dock|smoke|honk|pulse|cheer
+Cargo Crane Dock|You swing the crane and lift cargo|dust|motor|sway|reach
+Canoe Paddle Rack|You grab a paddle and splash|splash|splash|shake|sweep
+Handbag|You open it and out spills treasure|coins|pop|shake|reach
+Luggage Trolley|You race the trolley with your bags|papers|whoosh|drive|push
+Shopping Trolley|You fill it up and give it a push|confetti|knock|drive|push
+Ironing Board|You press out the creases in a puff of steam|smoke|swish|shake|sweep
+Top Hat|You pull a rabbit out of the hat|stars|pop|hop|reach
+Tin Trunk|You unlatch it and find old photos|papers|knock|squash|reach
+Coat Rack|You hang up your coat|leaves|knock|sway|reach
+Trail Cairn|You add a stone to the pile|dust|knock|shake|reach
+Giant Scissors|You cut a ribbon in two|confetti|knock|squash|cheer
+Crash Test Figure|Crash! The figure bounces back|sparks|knock|tip|kick
+Traffic Cone Stack|You knock the cones flying|confetti|knock|tip|kick
+Brick Pallet|You lay a row of bricks|dust|knock|shake|reach
+Ema Prayer Board|You hang your wish on the board|petals|chime|sway|reach
+Flowerpot Stack|You plant a seed and it sprouts|leaves|pop|sway|pet
+Grain Silo|You open the chute and grain pours out|dust|swish|shake|point
+Cryo Pod|The pod hisses open in a cold mist|snow|whoosh|pulse|look
+Handsaw|You saw a plank and sawdust flies|dust|swish|shake|sweep
+Civic Flagpole|You hoist the flag and salute|confetti|tune|sway|point
+Dragonfly|It zips round your head on shimmering wings|bubbles|chirp|flit|look
+Hornbill|The hornbill clacks its great beak|feathers|chirp|flap|pet
+Lion Dance Head|You lead the lion dance|confetti|drum|hop|dance
+Bear Box Locker|You lock the snacks away from bears|crumbs|knock|shake|reach
+Horse Shoe Post|You toss a horseshoe and it rings|sparks|bell|shake|kick
+Horse Plough|You guide the plough and turn a furrow|dust|knock|drive|push
+Koinobori Flagpole|The carp streamers swim in the wind|petals|whoosh|sway|cheer
+Maple Tree|You shake it and red leaves fall|leaves|swish|shake|reach
+Clay Chimenea|You feed the little clay stove|fire|swish|pulse|reach
+Van de Graaff Dome|You touch the dome and your hair stands up|sparks|zap|pulse|reach
+Bus Shelter|You wait and hop on the passing bus|papers|honk|shake|sit
+Paint Roller|You roll a wide stripe of colour|confetti|swish|sway|sweep
+Tape Measure|You pull out the tape and it snaps back|sparks|swish|squash|play
+Sloth Branch|The sloth slowly reaches out for a hug|hearts|chime|sway|pet
+Bamboo Ladle Fence|You pour a ladle of cool water|water|splash|shake|reach
+Coral Fan|Little fish dart out from the coral|bubbles|splash|sway|look
+Iron Archway|You walk under as blossom falls|petals|chime|pulse|point
+Iron Garden Gate|You creak the gate open|leaves|knock|sway|reach
+Anvil|You hammer glowing metal on the anvil|sparks|bell|shake|strike
+Iron Safe|You crack the code and coins pour out|coins|knock|shake|reach
+Wheelie Bin|You wheel the bin out to the kerb|papers|knock|drive|push
+Vacuum Cleaner|You hoover up every last crumb|sweep|motor|shake|sweep
+Stethoscope Stand|You listen to a heartbeat|hearts|drum|pulse|look
+`.trim().split('\n').map(l=>{ const [n,msg,fx,snd,anim,pose]=l.split('|'); return [n,{msg,fx,snd,anim,pose}]; }));
+const ruleFor = name => OWN.get(name) || RULES.find(r=>r.re.test(name)) || {msg:'You give it a try',fx:'stars',snd:'chime',anim:'hop',pose:'reach'};
+
+/* ---- playing an action ---- */
+let act=null, lastActed=0;
+const DUR=3.2;
+function interact(){
+  if(tour) return; const L=LOCI[current-1], o=live.get(current); if(!o) return;
+  endAct(); const r=ruleFor(L.name), top=Math.min(4.2,(L.custom?(L.top||3):4)*L.scale);
+  const d=Math.hypot(pathX(L.z)-L.x,0.6)||1, sx=L.x+(pathX(L.z)-L.x)/d*2.5, sz=L.z+.6/d*2.5;
+  act={o,L,r,t:0,top,sx,sz,id:current}; lastActed=current;
+  emit(r.fx,L.x,top,L.z,[sx,sz]); sound(r.snd); toast(`${L.name}: ${r.msg}`);
+}
+function endAct(){
+  if(!act) return; const b=act.o.body; b.position.set(0,0,0); b.rotation.set(0,act.L.yaw,0); b.scale.set(1,1,1); act=null;
+}
+function moveObject(b,L,kind,t,env){
+  const s=Math.sin, e=env;
+  b.position.set(0,0,0); b.rotation.set(0,L.yaw,0); b.scale.set(1,1,1);
+  if(kind==='shake') b.rotation.z=s(t*26)*.07*e;
+  else if(kind==='sway') b.rotation.z=s(t*5)*.14*e;
+  else if(kind==='tip') b.rotation.x=(.35+s(t*7)*.2)*e;
+  else if(kind==='spin') b.rotation.y=L.yaw+smooth(t/DUR)*TAU*3;
+  else if(kind==='hop'||kind==='pounce'){ b.position.y=Math.abs(s(t*6))*.9*e; if(kind==='pounce') b.rotation.y=L.yaw+s(t*3)*.7*e; }
+  else if(kind==='squash'||kind==='pulse'){ const q=s(t*(kind==='pulse'?9:11))*.12*e; b.scale.set(1-q*.6,1+q,1-q*.6); }
+  else if(kind==='drive'){ const q=s(t/DUR*TAU)*2.2; b.position.set(s(L.yaw)*q,Math.abs(s(t*24))*.05,Math.cos(L.yaw)*q); }
+  else if(kind==='fly'){ const q=s(Math.PI*clamp(t/DUR,0,1)); b.position.y=q*5; b.rotation.y=L.yaw+q*1.6; b.rotation.z=s(t*4)*.1*q; }
+  else if(kind==='flap'){ b.position.y=Math.abs(s(t*4))*1.4*e; b.scale.set(1+Math.abs(s(t*16))*.22*e,1,1); b.rotation.y=L.yaw+s(t*2)*.5*e; }
+  else if(kind==='flit'){ b.position.set(Math.cos(t*4)*.9*e,(1+s(t*9)*.3)*e,s(t*4)*.9*e); }
+  else if(kind==='swim'){ b.position.set(0,(.7+s(t*5)*.4)*e,0); b.rotation.y=L.yaw+s(t*3)*.6*e; b.rotation.z=s(t*5)*.18*e; }
+  else if(kind==='trot'){ b.position.y=Math.abs(s(t*9))*.25*e; b.rotation.x=s(t*9)*.05*e; }
+}
+// animals on the route are alive: they breathe, look about, hop, hover or swim while they wait
+function liveliness(o,time){
+  const L=o.L, a=o.alive; if(!a || act?.o===o) return;
+  const b=o.body, p=time+L.id*1.7, s=Math.sin;
+  if(a==='flap'){ b.position.y=s(p*.9)>.8?Math.abs(s(p*7))*.5:0; b.rotation.y=L.yaw+s(p*.7)*.35; b.scale.set(b.position.y?1+Math.abs(s(p*18))*.16:1,1+s(p*3)*.015,1); }
+  else if(a==='flit'){ b.position.set(Math.cos(p)*.35,.25+s(p*3.1)*.22,s(p)*.35); b.rotation.y=L.yaw+s(p*.8)*.6; }
+  else if(a==='swim'){ b.position.y=.15+s(p*1.6)*.14; b.rotation.y=L.yaw+s(p*.9)*.3; b.rotation.z=s(p*1.3)*.07; }
+  else { b.position.y=s(p*.6)>.93?Math.abs(s(p*9))*.3:0; b.rotation.y=L.yaw+s(p*.5)*.3; b.scale.set(1,1+s(p*2.4)*.022,1); }
+}
+
+/* ---- powers: jump, crawl, roll ---- */
+let jumpT=-1, rollT=-1, crawling=false, crawlK=0;
+const jump = () => { if(tour||jumpT>=0) return; crawling=false; jumpT=0; sound('pop'); };
+const roll = () => { if(tour||rollT>=0) return; crawling=false; endAct(); rollT=0; targetZ=clamp(pos.z-5.5,standZ(N),standZ(1)); fromTarget(); lastActed=current; sound('whoosh'); };
+const crawl = () => { if(tour) return; endAct(); crawling=!crawling; $('pCrawl').classList.toggle('primary',crawling); };
+$('pJump').onclick=jump; $('pRoll').onclick=roll; $('pCrawl').onclick=crawl; $('pUse').onclick=interact;
+$('pMute').onclick=()=>{ muted=!muted; $('pMute').textContent=muted?'🔇':'🔊'; };
+$('bTheme').onclick=()=>{ try{ localStorage.setItem('mp_theme',CITY?'park':'city'); location.reload(); }catch{ toast('This browser blocks saving the theme choice.'); } };
+$('bTheme').lastElementChild.textContent=CITY?'Park':'City';
+
+function heroExtras(dt,time){
+  $('powers').style.display=tour?'none':'flex';
+  if(!moving && !tour && lastActed!==current && live.has(current) && jumpT<0 && rollT<0 && !document.querySelector('.modal.on')) interact();
+  body.position.z=0;
+  if(act){
+    if(moving||tour||act.id!==current){ endAct(); }
+    else {
+      act.t+=dt; const t=act.t, r=act.r, env=smooth(t/.4)*smooth((DUR-t)/.5), s=Math.sin;
+      moveObject(act.o.body,act.L,r.anim,t,env);
+      const on=['ride','sit','bounce'].includes(r.pose), tx=on?act.L.x:act.sx, tz=on?act.L.z:act.sz;
+      hero.position.x+=(tx-hero.position.x)*env; hero.position.z+=(tz-hero.position.z)*env;
+      heading=angleLerp(heading,on?Math.atan2(pathX(act.L.z)-act.L.x,1):Math.atan2(act.L.x-act.sx,act.L.z-act.sz),.18); hero.rotation.y=heading;
+      const arms=(a,b=a)=>{ armL[0].rotation.x=a; armR[0].rotation.x=b; };
+      if(on){ const h=act.top*.62+act.o.body.position.y; hero.position.y=h*env+(r.pose==='bounce'?Math.abs(s(t*4.5))*2*env:0)+Math.sin(env*Math.PI)*1.2; }
+      if(r.pose==='sweep'){ arms(-1+s(t*7)*.5); body.rotation.x=.35*env; body.rotation.y=s(t*3.5)*.5*env; }
+      else if(r.pose==='strike'||r.pose==='kick'){ if(r.pose==='kick') legR[0].rotation.x=-Math.max(0,s(t*6))*1.4; else arms(-2.6+Math.max(0,s(t*8))*1.9); }
+      else if(r.pose==='cheer'){ arms(-2.9+s(t*9)*.25); hero.position.y+=Math.abs(s(t*6))*.45*env; }
+      else if(r.pose==='dance'){ arms(-2+s(t*8),-2-s(t*8)); body.rotation.y=s(t*4)*.9*env; hero.position.y+=Math.abs(s(t*8))*.2; }
+      else if(r.pose==='eat'){ arms(-.3,-2.2+s(t*10)*.35); head.rotation.x=s(t*10)*.12; }
+      else if(r.pose==='sit'||r.pose==='ride'){ legL[0].rotation.x=legR[0].rotation.x=-1.4*env; legL[1].rotation.x=legR[1].rotation.x=1.4*env; arms(r.pose==='ride'?-1.1:-.3); }
+      else if(r.pose==='pet'){ body.rotation.x=.45*env; arms(-.4,-1.2+s(t*7)*.3); }
+      else if(r.pose==='point'){ arms(.1,-1.6*env); }
+      else if(r.pose==='look'){ body.rotation.x=.3*env; arms(-1.9*env); }
+      else if(r.pose==='play'){ arms(-1.3+s(t*12)*.3,-1.3-s(t*12)*.3); }
+      else if(r.pose==='push'){ body.rotation.x=.3*env; arms(-1.4); legL[0].rotation.x=s(t*9)*.6; legR[0].rotation.x=-s(t*9)*.6; }
+      else arms(-1.5+s(t*5)*.25);
+      if(t>=DUR) endAct();
+    }
+  }
+  if(!act){ body.rotation.y=0; head.rotation.x=0; }
+  crawlK+=((crawling?1:0)-crawlK)*Math.min(1,dt*9);
+  if(crawlK>.01){
+    const k=crawlK, s=Math.sin(phase*1.6)*(moving?.45:0);
+    body.rotation.x=1.45*k; body.position.y=-.35*k; body.position.z=-.9*k; head.rotation.x=-1.2*k;
+    armL[0].rotation.x=(-1.5+s)*k; armR[0].rotation.x=(-1.5-s)*k; armL[1].rotation.x=armR[1].rotation.x=0;
+    legL[0].rotation.x=(-.25-s)*k; legR[0].rotation.x=(-.25+s)*k; legL[1].rotation.x=legR[1].rotation.x=1.25*k;
+  }
+  if(jumpT>=0){ jumpT+=dt; const q=Math.sin(Math.PI*clamp(jumpT/.75,0,1)); hero.position.y+=q*1.9;
+    legL[0].rotation.x=-q*.9; legR[0].rotation.x=-q*.5; legL[1].rotation.x=q*1.5; legR[1].rotation.x=q*1.1; armL[0].rotation.x=armR[0].rotation.x=-q*2.6; if(jumpT>=.75) jumpT=-1; }
+  if(rollT>=0){ rollT+=dt; const k=clamp(rollT/.8,0,1), a=smooth(k)*TAU, c=.95, tuck=Math.sin(Math.PI*k);
+    body.rotation.x=a; body.position.y=c-c*Math.cos(a)-tuck*.3; body.position.z=-c*Math.sin(a);
+    legL[0].rotation.x=legR[0].rotation.x=-1.7*tuck; legL[1].rotation.x=legR[1].rotation.x=2*tuck; armL[0].rotation.x=armR[0].rotation.x=-1.2*tuck; head.rotation.x=.5*tuck;
+    if(k>=1){ rollT=-1; body.rotation.x=0; body.position.z=0; } }
+}
+
+/* ---- free-roaming wildlife: pigeons that scatter, pets, butterflies, flocks overhead ---- */
+const mesh = fn => { const k=new Kit(); fn(k); const m=solidMesh(k); return m; };
+const critter = (kind,col) => { const g=new THREE.Group(), wings=[];
+  const wing=(side,span,y,c)=>{ const w=new THREE.Group(); w.position.set(side*.14,y,0); w.add(mesh(k=>k.box(side*span/2,0,-.04,span,.04,span*.55,c))); g.add(w); wings.push(w); };
+  if(kind==='bird'){ g.add(mesh(k=>{ k.ball(0,.3,0,.2,col,.18,.3); k.ball(0,.52,.2,.12,col); k.cone(0,.5,.36,.05,.14,4,'#f2a72b',[Math.PI/2,0,0]); k.box(0,.32,-.36,.16,.05,.24,col); for(const x of [-.07,.07]) k.cyl(x,.08,0,.02,.02,.18,4,'#d9584f'); })); wing(-1,.5,.36,col); wing(1,.5,.36,col); }
+  else if(kind==='butterfly'){ g.add(mesh(k=>k.ball(0,0,0,.04,'#2b2620',.04,.16))); wing(-1,.34,0,col); wing(1,.34,0,col); }
+  else { const big=kind==='dog'; g.add(mesh(k=>{ k.ball(0,.45,0,.28,col,.26,.48); k.ball(0,.72,.42,.24,col); k.ball(0,.66,.62,.1,'#f4e6d0'); k.ball(0,.69,.72,.045,'#2b2620');
+      for(const x of [-.09,.09]) k.ball(x,.77,.62,.035,'#2b2620');
+      if(kind==='rabbit') for(const x of [-.09,.09]) k.ball(x,1.1,.38,.06,col,.26,.05); else if(big) for(const x of [-.2,.2]) k.ball(x,.74,.4,.08,'#6b4a2f',.18,.1); else for(const x of [-.14,.14]) k.cone(x,.98,.42,.09,.18,4,col);
+      for(const x of [-.17,.17]) for(const z of [-.28,.28]) k.cyl(x,.14,z,.07,.07,.3,5,col);
+      if(kind==='rabbit') k.ball(0,.55,-.5,.14,'#ffffff'); else k.cyl(0,.72,-.55,.04,.07,.55,5,col,[-.8,0,0]); })); }
+  scene.add(g); return {g,wings,kind};
+};
+const wild = [];
+const addWild=(n,kind,cols,o)=>{ for(let i=0;i<n;i++){ const c=critter(kind,cols[i%cols.length]); Object.assign(c,o(i)); wild.push(c); } };
+addWild(12,'bird',['#8d95a8','#f4f4f4','#6f7890','#c9b08a'],i=>({mode:'peck',off:i*9.7+(i%3),lane:(i%2?1:-1)*(1.6+(i%4)*.7),up:0}));
+addWild(3,'dog',['#c98e55','#f2f0ea','#5a4434'],i=>({mode:'walk',off:12+i*47,lane:[3.4,-3.6,3.9][i],speed:1.1+i*.3,dir:i%2?1:-1}));
+addWild(3,'cat',['#e08a3a','#44424c','#d9d2c6'],i=>({mode:'walk',off:31+i*51,lane:[-3.2,4.2,-4.3][i],speed:.6+i*.2,dir:i%2?-1:1}));
+addWild(4,'rabbit',['#e8e2d8','#b08a68'],i=>({mode:'walk',off:5+i*33,lane:(i%2?1:-1)*4.6,speed:.9,dir:i%2?1:-1,hop:true}));
+addWild(9,'butterfly',['#ff7ab0','#ffb020','#7b9bff','#ffffff'],i=>({mode:'flit',off:i*11.3,lane:(i%2?1:-1)*(2+(i%3))}));
+addWild(21,'bird',['#ffffff','#38384a','#ff8fb0','#4a90d9'],i=>({mode:'flock',off:Math.floor(i/7)*55+(i%7)*1.1,lane:[-8,9,-2][Math.floor(i/7)]+((i%7)-3)*1.1,height:8+Math.floor(i/7)*2.5+(i%2)*.4,speed:4+Math.floor(i/7)}));
+function wildlife(time,dt){
+  const SPAN=110, wrapZ=v=>pos.z+30-(((pos.z-v)%SPAN)+SPAN)%SPAN+0;
+  for(const c of wild){
+    const g=c.g; let z, x, y=0, yaw=0, flap=0;
+    if(c.mode==='flock'){ z=wrapZ(-c.off+time*c.speed*-1); x=pathX(z)+c.lane; y=c.height+Math.sin(time*1.4+c.off)*.5; yaw=Math.PI; flap=Math.sin(time*9+c.off)*.8; g.scale.setScalar(1.3); }
+    else if(c.mode==='flit'){ z=wrapZ(-c.off)+Math.sin(time*.9+c.off)*2; x=pathX(z)+c.lane+Math.cos(time*1.3+c.off)*1.2; y=1.3+Math.sin(time*2.6+c.off)*.6; yaw=time+c.off; flap=Math.sin(time*16+c.off); }
+    else if(c.mode==='walk'){ z=wrapZ(-c.off+c.dir*time*c.speed); x=pathX(z)+c.lane+Math.sin(time*.5+c.off)*.5; yaw=c.dir>0?Math.atan(pathDX(z)):Math.atan(pathDX(z))+Math.PI; y=Math.abs(Math.sin(time*(c.hop?5:8)+c.off))*(c.hop?.35:.05); }
+    else { z=wrapZ(-c.off); x=pathX(z)+c.lane; const near=Math.hypot(x-hero.position.x,z-pos.z)<4.5 && (moving||jumpT>=0||rollT>=0);
+      if(near) c.up=Math.max(c.up,.01); if(c.up>0){ c.up+=dt; if(c.up>3.5) c.up=0; }
+      const f=c.up?Math.sin(Math.PI*c.up/3.5):0; y=f*5; x+=Math.sign(c.lane)*f*2; z-=f*3; yaw=c.up?Math.PI+Math.sign(c.lane):Math.sin(time*.4+c.off)*2; flap=c.up?Math.sin(time*18):0;
+      g.rotation.x=c.up?0:Math.max(0,Math.sin(time*4+c.off))*.35; }
+    g.position.set(x,y,z); g.rotation.y=yaw;
+    if(c.wings.length){ c.wings[0].rotation.z=flap; c.wings[1].rotation.z=-flap; }
+  }
+}
+
 /* ================= LOOP ================= */
 const clock=new THREE.Clock(), camPos=new THREE.Vector3(), camAim=new THREE.Vector3(), want=new THREE.Vector3(), aim=new THREE.Vector3(), before=new THREE.Vector3();
 let camSnap=true;
@@ -1947,7 +2599,7 @@ function frame(){
     const dir=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);
     if(dir){ targetZ=clamp(pos.z-dir*4, standZ(N), standZ(1)); fromTarget(); }
   }
-  const d=targetZ-pos.z, speed=clamp(Math.abs(d)*2.6,0,16);
+  const d=targetZ-pos.z, speed=clamp(Math.abs(d)*2.6,0,crawling?3:16);
   moving=Math.abs(d)>.06;
   const move=Math.sign(d)*Math.min(Math.abs(d),speed*dt); pos.z+=move;
   const hx=pathX(pos.z), slope=pathDX(pos.z), L=LOCI[current-1];
@@ -1966,7 +2618,8 @@ function frame(){
   body.rotation.x=.08*w; head.rotation.y=moving?0:Math.sin(time*.5)*.25;
   scarf.forEach((p,i)=>{ p.rotation.x=(i?0:-.9+w*.85)+Math.sin(time*(3+w*8)-i*.9)*(.05+w*.17)+(i?-.06*(1-w):0); p.rotation.y=Math.sin(time*2-i*.7)*.08; });
 
-  atmosphere(); skyU.time.value=parts.time.value=time; parts.center.value.set(hx,0,pos.z);
+  heroExtras(dt,time); wildlife(time,dt); stepFx(dt); for(const o of live.values()) liveliness(o,time);
+  cityLife(time); atmosphere(); skyU.time.value=parts.time.value=time; parts.center.value.set(hx,0,pos.z);
   stream(3);
 
   // camera: behind the explorer, leaning toward the current landmark
@@ -2011,7 +2664,7 @@ current=startId; pos.z=targetZ=standZ(startId); sync();
 atmosphere(); stream(60);
 renderer.setAnimationLoop(frame);
 window.__booted=true; $('fail').style.display='none';
-window.__palace={goTo,LOCI,BUILD,live,chunks,get topics(){return topics;}};
+window.__palace={ruleFor,interact,wild,RULES,goTo,LOCI,BUILD,live,chunks,get topics(){return topics;}};
 document.fonts?.ready.then(refreshSigns);
 if(!topics.length) setTimeout(askTopic,900);
 </script>
