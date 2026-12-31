@@ -63,7 +63,7 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
 .zrow i{aspect-ratio:1;border-radius:3px;cursor:pointer;opacity:.34}.zrow i.used{opacity:1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}.zrow i.here{opacity:1;outline:2px solid var(--ink)}
 #banner{position:fixed;z-index:4;left:50%;top:17%;transform:translate(-50%,12px);opacity:0;pointer-events:none;text-align:center;transition:.6s;color:#fff;text-shadow:0 2px 16px rgba(20,20,40,.6);width:100%}
 #banner.on{opacity:1;transform:translate(-50%,0)}#banner h1{font-size:clamp(26px,4.4vw,50px)}
-#toast{position:fixed;z-index:30;left:50%;top:80px;transform:translateX(-50%);padding:9px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
+#toast{position:fixed;z-index:30;left:50%;bottom:112px;transform:translateX(-50%);padding:9px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
 #toast.on{opacity:1}
 #tip{position:fixed;z-index:4;pointer-events:none;padding:6px 12px;border-radius:12px;transform:translate(-50%,-130%);display:none;white-space:nowrap}
 #fail{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:40;background:var(--paper)}
@@ -75,18 +75,14 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
 #powers{position:fixed;z-index:5;right:12px;bottom:112px;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:22px}
 #powers button{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px 4px;font-size:17px;line-height:1.1}
 #powers span{font-size:10px}
-#story{position:fixed;z-index:3;left:50%;bottom:112px;transform:translateX(-50%);width:min(560px,calc(100% - 100px));padding:9px 16px;border-radius:16px;text-align:center;font-size:14px;line-height:1.4;display:none;pointer-events:none}#story.on{display:block}#story.high{bottom:auto;top:84px}#story p{margin:0}
-@media(max-width:560px){#story{left:10px;transform:none;width:calc(100% - 90px);font-size:12px}}
-body:has(#toast.on) #story,body:has(#toast.on) #banner{opacity:0}
+#story{position:fixed;z-index:3;left:50%;top:84px;transform:translateX(-50%);width:min(560px,calc(100% - 100px));padding:9px 16px;border-radius:16px;text-align:center;font-size:14px;line-height:1.4;display:none;pointer-events:none}#story.on{display:block}#story p{margin:0}
 #toast{border-radius:18px;text-align:center;width:max-content;max-width:min(560px,calc(100vw - 24px))}
-@media(max-width:760px){#toast{top:132px}#story.high{top:132px}#story{width:calc(100% - 104px)}}
+@media(max-width:760px){#story{top:132px}}
+@media(max-width:860px){body:has(#drawer:not(.closed)) #toast{bottom:auto;top:190px}}
+body:has(#recall.on) #toast{bottom:auto;top:132px}
 /* ---- phones ---- */
 @media(pointer:coarse){.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,250,240,.93)}.modal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(40,35,45,.5)}}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#pedals{position:fixed;z-index:5;display:none;gap:10px;align-items:flex-end}
-#pedals button{border-radius:50%;width:52px;height:52px;font-size:17px;padding:0;touch-action:none}#pedals #pGo{width:72px;height:72px;font-size:25px}
-@media(pointer:coarse),(max-width:600px){#pedals{display:flex;right:12px;bottom:calc(112px + env(safe-area-inset-bottom))}}
-@media(pointer:coarse) and (min-width:601px){#pedals{right:auto;left:14px}}
 @media(max-width:600px){
   input,textarea,select{font-size:16px}
   #hud{top:calc(8px + env(safe-area-inset-top))}
@@ -96,20 +92,18 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webk
   footer{bottom:calc(8px + env(safe-area-inset-bottom))}
   #powers{left:8px;right:8px;bottom:calc(98px + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-between;padding:3px;border-radius:18px}
   #powers button{min-width:0;flex:1;padding:5px 0;font-size:16px}#powers span{font-size:9px;white-space:nowrap}
-  #pedals{bottom:calc(160px + env(safe-area-inset-bottom))}
-  #story,#story.high{left:8px;right:8px;width:auto;transform:none;top:calc(128px + env(safe-area-inset-top));bottom:auto;padding:7px 12px;font-size:12.5px}
-  #toast,#story.high{top:calc(128px + env(safe-area-inset-top))}
+  #story{left:8px;right:8px;width:auto;transform:none;top:calc(128px + env(safe-area-inset-top));padding:7px 12px;font-size:12.5px}
+  #toast{bottom:calc(152px + env(safe-area-inset-bottom))}
   #banner{top:30%}
   #drawer{bottom:calc(100px + env(safe-area-inset-bottom))}
 }
-body:has(#drawer:not(.closed)) :is(#powers,#pedals),body:has(#recall.on) :is(#powers,#pedals){display:none}
-@media(max-height:500px) and (pointer:coarse){#powers{flex-direction:row;left:50%;right:auto;transform:translateX(-50%);bottom:98px}#story{top:70px;bottom:auto}#pedals{bottom:12px;left:10px}}
+body:has(#drawer:not(.closed)) #powers,body:has(#recall.on) #powers{display:none}
+@media(max-height:500px) and (min-width:601px){#powers{bottom:104px;padding:4px}#powers button{padding:4px 4px}#story{top:14px;left:205px;right:14px;width:auto;transform:none}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="3D memory palace"></canvas>
 <div id="banner"><h1></h1><div></div></div>
-<div id="pedals"><button id="pBack" class="glass" title="Hold to back up">▼</button><button id="pGo" class="glass" title="Hold to pedal">▲</button></div>
 <div id="story" class="glass"><p></p></div>
 <div id="hud" class="glass"><div id="orb">1</div><div><div id="zname"></div><small><span id="counter"></span><span id="pill" class="chip"></span></small></div></div>
 <nav class="glass">
@@ -141,9 +135,6 @@ body:has(#drawer:not(.closed)) :is(#powers,#pedals),body:has(#recall.on) :is(#po
 
 <div id="powers" class="glass">
   <button id="pUse" title="Use the object (E)">✋<span>Use</span></button>
-  <button id="pJump" title="Jump (Space)">⤴<span>Jump</span></button>
-  <button id="pCrawl" title="Crawl (Z)">🐾<span>Crawl</span></button>
-  <button id="pRoll" title="Roll (R)">🔄<span>Roll</span></button>
   <button id="pView" title="Handlebar view (V)">🚲<span>Ride view</span></button>
   <button id="pStory" title="Show or hide the story">📖<span>Story</span></button>
   <button id="pMute" title="Sound on or off">🔊</button>
@@ -3443,6 +3434,8 @@ const LOCI = [];
   }
 }
 
+for(const L of LOCI) L.home=L.yaw;
+
 { // a written-down order: shuffling in the browser gave iPhones a different palace from desktops
   const byName=new Map(LOCI.map(({name,type,parts,custom})=>[name,{name,type,parts,custom}]));
   $('order').textContent.trim().split('\n').forEach((n,i)=>Object.assign(LOCI[i],byName.get(n)));
@@ -4744,7 +4737,7 @@ function buildLocus(id, old){
   if(hi && hero_){ const h=makeHero(L.name); h.scale.setScalar(L.scale); h.position.y=.06; body.add(h); tick=h.userData.tick||h.children[0]?.userData.tick;
     h.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(h); h.position.y-=Math.min(0,bb.min.y-.06); L.top=(bb.max.y-Math.min(0,bb.min.y-.06))/L.scale; }
   const glow=(k.glow||[]).map(p=>{ const c=Math.cos(L.yaw), s=Math.sin(L.yaw); return [p[0]*c+p[2]*s, p[1], -p[0]*s+p[2]*c]; });
-  if(glow.length){ const hg=new THREE.BufferGeometry(); hg.setAttribute('position',new THREE.Float32BufferAttribute(glow.flat(),3)); g.add(new THREE.Points(hg,haloMat)); }
+  if(glow.length){ const hg=new THREE.BufferGeometry(); hg.setAttribute('position',new THREE.Float32BufferAttribute(k.glow.flat(),3)); body.add(new THREE.Points(hg,haloMat)); }
   scene.add(g);
   const o={g, L, body, tick, hi, alive:(rl=>rl.pose==='pet'||['pounce','trot','flit'].includes(rl.anim)||rl.anim==='flap'||rl.anim==='swim'?(rl.anim==='flap'?'flap':rl.anim==='flit'?'flit':rl.anim==='swim'?'swim':'land'):/growl/.test(rl.snd)&&rl.anim==='pounce'?'land':null)(ruleFor(L.name)), glow:glow.map(p=>[p[0]+L.x,p[1],p[2]+L.z]), sign:null};
   live.set(id,o); setSign(o); if(old!==undefined) stage(o,old);
@@ -4791,7 +4784,7 @@ function plaqueTexture(L,hits){
 }
 const quad = (w,h) => { const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute([-w/2,-h/2,0, w/2,-h/2,0, w/2,h/2,0, -w/2,-h/2,0, w/2,h/2,0, -w/2,h/2,0],3)); g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,0,1,1,0,1],2)); return g; };
 function setSign(o){
-  if(o.ring){ o.g.remove(o.ring); o.ring.geometry.dispose(); o.ring=null; }
+  if(o.ring){ o.g.remove(o.ring); o.ring.geometry.dispose(); o.flags.geometry.dispose(); o.ring=o.flags=null; }
   if(o.sign){ o.g.remove(o.sign); o.sign.traverse(m=>{ m.geometry?.dispose(); if(m.userData.own){ m.material.map.dispose(); m.material.dispose(); } }); o.sign=null; }
   const L=o.L, hits=[0,1,2].map(n=>{ const id=spotOf(L.id,n), h=occ.get(id); if(!h) return null;
     const target = tour && tour.ids[tour.i]===id;
@@ -4803,12 +4796,12 @@ function setSign(o){
   sign.add(solidMesh(k));
   const face=new THREE.Mesh(quad(2.95,2.36), new THREE.MeshBasicMaterial({map:plaqueTexture(L,hits), toneMapped:false, fog:false}));
   face.position.set(0,1.75,0); face.userData.own=true; sign.add(face);
-  sign.position.set(pathX(L.z)+L.side*3.15*SEC-L.x, 0, .35); sign.rotation.y=Math.atan(pathDX(L.z))-L.side*.42;
+  sign.position.set(pathX(L.z)+L.side*3.15*SEC-L.x, 0, .35); sign.rotation.y=Math.atan(pathDX(L.z))-L.side*.42; sign.userData.home=[sign.position.x,sign.rotation.y];
   if(star){ // every 5th point is a big station
     const s=new Kit(); for(let i=0;i<20;i++){ const a=i/20*TAU; s.box(Math.cos(a)*3.1,.12,Math.sin(a)*3.1,.8,.14,.3,i%2?BRASS:star.t.color,[0,-a+Math.PI/2,0]); }
-    for(const x of [-2.6,2.6]){ s.cyl(x,2.7,-1.8,.09,.12,5.4,6,DWOOD); s.box(x+.55,5,-1.8,1.05,.65,.05,star.t.color); s.ball(x,5.5,-1.8,.18,BRASS); }
+    const f=new Kit(); for(const x of [-2.6,2.6]){ f.cyl(x,2.7,-1.8,.09,.12,5.4,6,DWOOD); f.box(x+.55,5,-1.8,1.05,.65,.05,star.t.color); f.ball(x,5.5,-1.8,.18,BRASS); }
     // the ring belongs under the landmark, not under the plaque
-    o.ring=solidMesh(s); o.g.add(o.ring);
+    o.ring=solidMesh(s); o.flags=solidMesh(f); o.ring.add(o.flags); o.g.add(o.ring);
   }
   o.sign=sign; o.g.add(sign);
 }
@@ -4930,9 +4923,10 @@ const bikeSpin=[], cranks=new THREE.Group();
   const still=G(...bike.children.filter(c=>!bikeSpin.some(w=>w.parent===c))), f=bakeFab(still), q=f.solid.mesh(bikeM,true), l=f.glow.mesh(glowM); bike.add(q); if(l) bike.add(l);
   for(const w of bikeSpin){ const m=doll(G(...w.children),bikeM); w.add(m); } const c=doll(G(...cranks.children),bikeM); cranks.add(c); bike.add(cranks); }
 let pedal=0, firstPerson=false;
-const riding = () => !act && !crawling && rollT<0;
+const inRide = () => firstPerson && !orbit && !tour;
+const riding = () => (!act || inRide()) && !crawling && rollT<0;   // in ride view you stay on the saddle and the object does the moving
 function ridePose(move){
-  const on=riding(); body.visible=head.visible=!(firstPerson&&on); legL[0].visible=legR[0].visible=armL[0].visible=armR[0].visible=!(firstPerson&&on);
+  const on=riding(), seen=!inRide(); body.visible=head.visible=legL[0].visible=legR[0].visible=armL[0].visible=armR[0].visible=seen; if(seen) bike.visible=true;
   if(!on) return;                                   // the bike waits where you left it
   bike.position.set(hero.position.x,hero.position.y-.08,hero.position.z); bike.rotation.order='YXZ'; bike.rotation.set(0,heading,lean);
   const turn=move/.44; pedal+=Math.abs(turn)*.55; bikeSpin.forEach(w=>w.rotation.z-=Math.abs(turn)); cranks.rotation.x=pedal;
@@ -4952,7 +4946,7 @@ function showStory(){
   box.querySelector('p').textContent=line; setTicker(line.toUpperCase());
 }
 $('pStory').onclick=()=>{ storyOn=!storyOn; showStory(); };
-const toggleView = () => { firstPerson=!firstPerson; camSnap=true; if(orbit) toggleCam(); $('pView').classList.toggle('primary',firstPerson); $('story').classList.toggle('high',firstPerson); };
+const toggleView = () => { firstPerson=!firstPerson; camSnap=true; crawling=false; if(orbit) toggleCam(); goTo(current,{quiet:true}); $('pView').classList.toggle('primary',firstPerson); };
 $('pView').onclick=toggleView;
 /* fly over the city and drop onto the saddle */
 let fly = null;
@@ -4965,13 +4959,37 @@ function flyCamera(){
   camera.lookAt(x, 2.1+(1-e)*4, pos.z-5-(1-e)*55);
   if(k>=1) endFly();
 }
-function rideCamera(dt,hx,slope,L){
-  const fwd=Math.atan2(-slope,-1), yaw=fwd+look.yaw+(moving?0:clamp(Math.atan2(L.x-hx,L.z-pos.z)-fwd>Math.PI?-1:1,-1,1)*0);
-  const toL=Math.atan2(L.x-hx,L.z-pos.z), glance=moving?0:Math.atan2(Math.sin(toL-fwd),Math.cos(toL-fwd))*.55;
-  camPos.set(hx-Math.sin(fwd)*1.55, 2.6+hero.position.y*.8, pos.z-Math.cos(fwd)*1.55);
-  const a=yaw+glance; want.set(camPos.x+Math.sin(a)*8, .95+look.pitch*.4, camPos.z+Math.cos(a)*8);
-  camAim.lerp(want, camSnap?1:1-Math.exp(-dt*4)); camSnap=false; camera.position.copy(camPos); camera.lookAt(camAim);
+/* ride view: the bike stops where the whole object fits on the screen, and the camera turns to face it.
+   If the stop has a plaque, it moves beside the object (or below it on a tall phone screen) so that neither covers the other. */
+let rideK=1, nudged=0; const RV={cam:new THREE.Vector3(), aim:new THREE.Vector3(), sign:new THREE.Vector3(), z:0, id:0, yaw:0, scale:1}, rideP=new THREE.Vector3();
+function rideFrame(L){
+  const o=live.get(L.id), side=L.side, X=Math.abs(L.x-pathX(L.z));
+  if(o && !o.size && act?.o!==o){ let hi=1.6, wide=1.3; o.body.updateWorldMatrix(true,true);
+    o.body.traverse(m=>{ if(!m.isMesh||!m.visible) return; const P=m.geometry.attributes.position, st=Math.max(1,Math.floor(P.count/4000)); for(let i=0;i<P.count;i+=st){ rideP.fromBufferAttribute(P,i).applyMatrix4(m.matrixWorld); if(rideP.y>.55){ hi=Math.max(hi,rideP.y); wide=Math.max(wide,Math.hypot(rideP.x-L.x,rideP.z-L.z)); } } });
+    o.size={h:Math.min(hi,8), w:Math.min(wide,3.2)}; }
+  const {h:tall,w}=o?.size||{h:4.4,w:2.4}, sign=!!o?.sign, tv=Math.tan(camera.fov*Math.PI/360), th=tv*camera.aspect, stack=sign&&camera.aspect<.9, h=sign&&!stack?Math.max(tall,3):tall;
+  // the free part of the screen, between the story and the buttons, in pixels; f turns pixels into slopes
+  const H=innerHeight, f=H/2/tv, slim=innerWidth<=600, top=slim?188:H<500?64:130, end=H-(slim?160:114), board=stack?(end-top)*.35:0, low=end-(stack?board+2:0), base=stack?.45:.15, up=(H/2-(top+low)/2)/f;
+  const half=sign&&!stack?w+1.6:w, D=(Math.max(half/(th*.9),(h-base)/((low-top)/f),5)+w*(stack?.4:.6))*look.zoom, back=clamp(Math.sqrt(Math.max(D*D-X*X,0)),3.2,15);
+  const z=L.z+back, x=pathX(z), r=Math.hypot(x-L.x,back)||1, ux=(x-L.x)/r, uz=back/r, off=sign&&!stack?1.55:0;
+  let px=uz, pz=-ux; if((pathX(L.z)-L.x)*px<0){ px=-px; pz=-pz; }   // beside the object, on the side of the road
+  RV.yaw=Math.atan2(ux,uz)-.3; RV.cam.set(x,2.35+h*.08,z); RV.z=L.z+Math.min(back,6.9)-1.55; RV.id=L.id;
+  RV.aim.set(L.x+px*off, (h+base)*.5-r*up, L.z+pz*off);
+  if(stack){ const t=Math.min(5,r*.55), a=rideP.copy(RV.aim).sub(RV.cam).normalize(), g=Math.hypot(a.x,a.z), v=(H/2-(end-board/2))/f*t; RV.scale=board/f*t/2.5; RV.sign.set(RV.cam.x+a.x*t-a.x*a.y/g*v, RV.cam.y+a.y*t+g*v-1.75*RV.scale, RV.cam.z+a.z*t-a.z*a.y/g*v); }
+  else { RV.scale=1; RV.sign.set(L.x+px*(w+1.55)+ux*.6, 0, L.z+pz*(w+1.55)+uz*.6); }
 }
+function rideCamera(dt,hx,slope,L,d){
+  const fwd=Math.atan2(-slope,-1), toL=Math.atan2(L.x-hx,L.z-pos.z), turn=Math.atan2(Math.sin(toL-fwd),Math.cos(toL-fwd));
+  rideFrame(L); const k0=moving?clamp(1-Math.abs(d)/(7+RV.cam.z-1.55-RV.z),0,1):1; rideK=camSnap?k0:rideK+(k0-rideK)*(1-Math.exp(-dt*(k0>rideK?9:4))); const k=smooth(rideK);
+  // on the move: from the saddle, eyes on the road ahead with a glance at what is coming
+  const a=fwd+clamp(turn,-.9,.9)*.5; want.set(hx-Math.sin(fwd)*1.55, 2.6+hero.position.y*.8, pos.z-Math.cos(fwd)*1.55); camPos.copy(want).lerp(RV.cam,k);
+  aim.set(want.x+Math.sin(a)*8,1.3,want.z+Math.cos(a)*8).lerp(RV.aim,k);
+  const q=look.yaw, ax=aim.x-camPos.x, az=aim.z-camPos.z; aim.set(camPos.x+ax*Math.cos(q)+az*Math.sin(q), aim.y+look.pitch*.6, camPos.z-ax*Math.sin(q)+az*Math.cos(q));   // drag to look around
+  camAim.lerp(aim,camSnap?1:1-Math.exp(-dt*7)); camSnap=false; camera.position.copy(camPos); camera.lookAt(camAim);
+  bike.visible=Math.hypot(camPos.x-hero.position.x,camPos.z-hero.position.z)<2.7;   // you stepped back for a better look: no empty bike in the picture
+}
+// animals do not wander between you and the object
+const inTheWay = (x,z) => { if(!inRide()||rideK<.4||!RV.id) return false; const L=LOCI[RV.id-1], ax=L.x-RV.cam.x, az=L.z-RV.cam.z, l=ax*ax+az*az, t=((x-RV.cam.x)*ax+(z-RV.cam.z)*az)/l; return t>-.1 && t<1.05 && Math.hypot(x-RV.cam.x-ax*t,z-RV.cam.z-az*t)<3.4; };
 const beacon=(()=>{ const k=new Kit(); k.cyl(0,.22,0,.3,.001,.44,4,'#ffc93c'); k.cyl(0,-.22,0,.001,.3,.44,4,'#f2a72b'); const m=new THREE.Mesh(k.geometry(), new THREE.MeshLambertMaterial({vertexColors:true, emissive:0x8a5a00})); m.scale.setScalar(.75); scene.add(m); return m; })();
 
 /* ================= MOVEMENT ================= */
@@ -5263,11 +5281,6 @@ addEventListener('pointerup',e=>{
   look.yaw=0; goTo(id); openEdit(spotsAt(id)[0]||spotOf(id));
 });
 addEventListener('pointercancel',()=>down=null);
-// hold to ride: the same as holding W or S on a keyboard
-for(const [id,key] of [['pGo','w'],['pBack','s']]){ const b=$(id);
-  b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.setPointerCapture?.(e.pointerId); keys.add(key); });
-  for(const n of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(n,()=>keys.delete(key));
-  b.addEventListener('contextmenu',e=>e.preventDefault()); }
 // pinch to zoom the view
 const fingers=new Map(); let gap=0;
 cv.addEventListener('pointerdown',e=>{ if(e.pointerType==='touch') fingers.set(e.pointerId,e); });
@@ -5277,7 +5290,7 @@ for(const n of ['pointerup','pointercancel']) addEventListener(n,e=>{ fingers.de
 let wheelAcc=0;
 cv.addEventListener('wheel',e=>{ if(orbit) return; e.preventDefault(); if(tour) return;
   if(e.ctrlKey||e.shiftKey){ look.zoom=clamp(look.zoom+(e.deltaY||e.deltaX)*.001,.6,2); return; }
-  targetZ=clamp(targetZ-e.deltaY*.025, standZ(N), standZ(1)); fromTarget(); },{passive:false});
+  targetZ=clamp(targetZ-e.deltaY*.025, standZ(N), standZ(1)); nudged=performance.now(); fromTarget(); },{passive:false});
 // follow the canvas itself: phone browsers can change its size without a window resize event
 new ResizeObserver(()=>{ const c=renderer.domElement, w=c.clientWidth, h=c.clientHeight; if(!w||!h) return; camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h,false); post.resize(); }).observe(renderer.domElement);
 
@@ -5631,7 +5644,7 @@ function interact(){
   endAct(); const r=ruleFor(L.name), top=Math.min(4.2,(L.custom?(L.top||3):4)*L.scale);
   const d=Math.hypot(pathX(L.z)-L.x,0.6)||1, sx=L.x+(pathX(L.z)-L.x)/d*2.5, sz=L.z+.6/d*2.5;
   act={o,L,r,t:0,top,sx,sz,id:current}; lastActed=current;
-  emit(r.fx,L.x,top,L.z,[sx,sz]); sound(r.snd); toast(`${L.name}: ${r.msg}`);
+  emit(r.fx,L.x,top,L.z,[sx,sz]); sound(r.snd); if(!(inRide() && o.sign && camera.aspect<.9)) toast(`${L.name}: ${r.msg}`);   // on a phone your notes stand where the message would go
 }
 function endAct(){
   if(!act) return; const b=act.o.body; b.position.set(0,0,0); b.rotation.set(0,act.L.yaw,0); b.scale.set(1,1,1); act=null;
@@ -5662,25 +5675,25 @@ function liveliness(o,time){
   else { b.position.y=s(p*.6)>.93?Math.abs(s(p*9))*.3:0; b.rotation.y=L.yaw+s(p*.5)*.3; b.scale.set(1,1+s(p*2.4)*.022,1); }
 }
 
-/* ---- powers: jump, crawl, roll ---- */
+/* ---- powers on a keyboard: jump (Space), crawl (Z), roll (R) ---- */
 let jumpT=-1, rollT=-1, crawling=false, crawlK=0;
-const jump = () => { if(tour||jumpT>=0) return; crawling=false; jumpT=0; sound('pop'); };
-const roll = () => { if(tour||rollT>=0) return; crawling=false; endAct(); rollT=0; targetZ=clamp(pos.z-5.5,standZ(N),standZ(1)); fromTarget(); lastActed=current; sound('whoosh'); };
-const crawl = () => { if(tour) return; endAct(); crawling=!crawling; $('pCrawl').classList.toggle('primary',crawling); };
-$('pJump').onclick=jump; $('pRoll').onclick=roll; $('pCrawl').onclick=crawl; $('pUse').onclick=interact;
+const jump = () => { if(tour||inRide()||jumpT>=0) return; crawling=false; jumpT=0; sound('pop'); };
+const roll = () => { if(tour||inRide()||rollT>=0) return; crawling=false; endAct(); rollT=0; targetZ=clamp(pos.z-5.5,standZ(N),standZ(1)); fromTarget(); lastActed=current; sound('whoosh'); };
+const crawl = () => { if(tour||inRide()) return; endAct(); crawling=!crawling; };
+$('pUse').onclick=interact;
 $('pMute').onclick=()=>{ muted=!muted; $('pMute').textContent=muted?'🔇':'🔊'; };
 $('bTheme').onclick=()=>{ try{ localStorage.setItem('mp_theme',CITY?'park':'city'); location.reload(); }catch{ toast('This browser blocks saving the theme choice.'); } };
 $('bTheme').lastElementChild.textContent=CITY?'Park':'City';
 
 function heroExtras(dt,time){
-  $('powers').style.display=tour?'none':'flex';
+  $('powers').style.display=tour?'none':'';
   if(!moving && !tour && lastActed!==current && live.has(current) && jumpT<0 && rollT<0 && !document.querySelector('.modal.on')) interact();
   body.position.z=0;
   if(act){
     if(moving||tour||act.id!==current){ endAct(); }
     else {
       act.t+=dt; const t=act.t, r=act.r, env=smooth(t/.4)*smooth((DUR-t)/.5), s=Math.sin;
-      moveObject(act.o.body,act.L,r.anim,t,env);
+      moveObject(act.o.body,act.L,r.anim,t,env); if(t>=DUR){ endAct(); return; } if(inRide()) return;
       const on=['ride','sit','bounce'].includes(r.pose), tx=on?act.L.x:act.sx, tz=on?act.L.z:act.sz;
       hero.position.x+=(tx-hero.position.x)*env; hero.position.z+=(tz-hero.position.z)*env;
       heading=angleLerp(heading,on?Math.atan2(pathX(act.L.z)-act.L.x,1):Math.atan2(act.L.x-act.sx,act.L.z-act.sz),.18); hero.rotation.y=heading;
@@ -5698,7 +5711,6 @@ function heroExtras(dt,time){
       else if(r.pose==='play'){ arms(-1.3+s(t*12)*.3,-1.3-s(t*12)*.3); }
       else if(r.pose==='push'){ body.rotation.x=.3*env; arms(-1.4); legL[0].rotation.x=s(t*9)*.6; legR[0].rotation.x=-s(t*9)*.6; }
       else arms(-1.5+s(t*5)*.25);
-      if(t>=DUR) endAct();
     }
   }
   if(!act){ body.rotation.y=0; head.rotation.x=0; }
@@ -5752,6 +5764,7 @@ function wildlife(time,dt){
       if(near) c.up=Math.max(c.up,.01); if(c.up>0){ c.up+=dt; if(c.up>3.5) c.up=0; }
       const f=c.up?Math.sin(Math.PI*c.up/3.5):0; y=f*5; x+=Math.sign(c.lane)*f*2; z-=f*3; yaw=c.up?Math.PI+Math.sign(c.lane):Math.sin(time*.4+c.off)*2; flap=c.up?Math.sin(time*18):0;
       g.rotation.x=c.up?0:Math.max(0,Math.sin(time*4+c.off))*.35; c.fold=c.up?0:1; }
+    if(y<6 && inTheWay(x,z)) y=-60;
     g.position.set(x,y+(CITY?0:groundY(x,z)),z); g.rotation.y=yaw; c.flap=flap; g.updateMatrix();
   }
   for(const k in wildSets){ const s=wildSets[k]; if(!s.list.length) continue;
@@ -5821,7 +5834,8 @@ function frame(now=performance.now()){
   const raw=Math.min(clock.getDelta(),.1); dtS+=(raw-dtS)*(Math.abs(raw-dtS)<.007?.12:1); const dt=dtS, time=clockT+=dt;
   if(!document.querySelector('.modal.on') && !tour){
     const dir=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);
-    if(dir){ targetZ=clamp(pos.z-dir*4, standZ(N), standZ(1)); fromTarget(); }
+    if(dir){ targetZ=clamp(pos.z-dir*4, standZ(N), standZ(1)); fromTarget(); nudged=now; }
+    else if(inRide() && RV.id===current && now-nudged>450) targetZ=RV.z;
   }
   const d=targetZ-pos.z, speed=clamp(Math.abs(d)*2.6,0,crawling?3:16);
   moving=Math.abs(d)>.06;
@@ -5843,14 +5857,15 @@ function frame(now=performance.now()){
   body.rotation.x=.08*w; head.rotation.y=moving?0:Math.sin(time*.5)*.25;
   scarf.forEach((p,i)=>{ p.rotation.x=(i?0:-.9+w*.85)+Math.sin(time*(3+w*8)-i*.9)*(.05+w*.17)+(i?-.06*(1-w):0); p.rotation.y=Math.sin(time*2-i*.7)*.08; });
 
-  heroExtras(dt,time); ridePose(move); showStory(); wildlife(time,dt); stepFx(dt); windU.value=time; for(const o of live.values()){ liveliness(o,time); o.tick?.(time+o.L.id); }
+  heroExtras(dt,time); ridePose(move); showStory(); wildlife(time,dt); stepFx(dt); windU.value=time; for(const o of live.values()){ const L=o.L, to=inRide()&&L.id===RV.id?RV.yaw:L.home; if(L.yaw!==to){ L.yaw=Math.abs(L.yaw-to)<.002?to:angleLerp(L.yaw,to,1-Math.exp(-dt*4)); if(act?.o!==o && !o.alive) o.body.rotation.y=L.yaw; }   // in ride view the object turns to face you
+    liveliness(o,time); o.tick?.(time+o.L.id); }
   cityLife(time); atmosphere(); skyU.time.value=parts.time.value=time; parts.center.value.set(hx,0,pos.z);
   stream(); meadow?.step(hx,pos.z);
 
   // camera: behind the explorer, leaning toward the current landmark
   const tall=camera.aspect<1?1.35:1, fwd=Math.atan2(-slope,-1);
   if(fly) flyCamera();
-  else if(firstPerson && !orbit && riding() && !tour) rideCamera(dt,hx,slope,L);
+  else if(inRide()) rideCamera(dt,hx,slope,L,d);
   else if(orbit){
     before.copy(controls.target); controls.target.lerp(aim.set(hx,2,pos.z-2),camSnap?1:.08);
     camera.position.add(before.subVectors(controls.target,before)); controls.update();
@@ -5867,7 +5882,9 @@ function frame(now=performance.now()){
   }
   // on the slanted legs, signs and station flags passed earlier can swing into the lens
   const clear=(x,z)=>Math.hypot(x-camera.position.x, z-camera.position.z)>8;
-  for(const o of live.values()){ if(o.sign) o.sign.visible=clear(o.L.x+o.sign.position.x, o.L.z+.35); if(o.ring) o.ring.visible=clear(o.L.x, o.L.z-1.8); }
+  for(const o of live.values()){ if(o.sign){ const near=inRide() && o.L.id===RV.id, h=o.sign.userData.home;
+    if(near){ o.sign.position.set(RV.sign.x-o.L.x,RV.sign.y,RV.sign.z-o.L.z); o.sign.scale.setScalar(RV.scale); o.sign.rotation.y=Math.atan2(RV.cam.x-RV.sign.x,RV.cam.z-RV.sign.z); } else { o.sign.scale.setScalar(1); o.sign.position.set(h[0],0,.35); o.sign.rotation.y=h[1]; }
+    o.sign.visible=near?rideK>.3:clear(o.L.x+o.sign.position.x, o.L.z+.35); } if(o.ring){ const near=inRide() && o.L.id===RV.id; o.ring.visible=near||clear(o.L.x, o.L.z-1.8); o.flags.visible=!near; } }
   const top = L.custom?(L.top||3)+1.3:L.type==='Hot-Air Balloon'?7.1:6.3;
   beacon.position.set(L.x, top*L.scale+Math.sin(time*2.4)*.18, L.z); beacon.rotation.y=time*1.6;
   sky.position.copy(camera.position);
