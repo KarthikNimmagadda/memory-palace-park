@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Memory Palace · A Stroll in the Park</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -10,7 +10,7 @@
 :root{--ink:#2b2620;--paper:#fffaf0;--soft:#6d6457;--sage:#3f7a5a;--terra:#d0683f;--gold:#f2c15b;--line:rgba(60,45,25,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#bfe0ee;font:700 13px/1.4 Nunito,system-ui,sans-serif;color:var(--ink)}
-canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:grab}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none;cursor:grab}
 h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
 button,input,textarea,select{font:inherit;color:inherit}
 button{border:0;background:transparent;cursor:pointer;border-radius:99px;padding:8px 13px;font-weight:800}
@@ -80,11 +80,35 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
 body:has(#toast.on) #story,body:has(#toast.on) #banner{opacity:0}
 #toast{border-radius:18px;text-align:center;width:max-content;max-width:min(560px,calc(100vw - 24px))}
 @media(max-width:760px){#toast{top:132px}#story.high{top:132px}#story{width:calc(100% - 104px)}}
+/* ---- phones ---- */
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#pedals{position:fixed;z-index:5;display:none;gap:10px;align-items:flex-end}
+#pedals button{border-radius:50%;width:52px;height:52px;font-size:17px;padding:0;touch-action:none}#pedals #pGo{width:72px;height:72px;font-size:25px}
+@media(pointer:coarse),(max-width:600px){#pedals{display:flex;right:12px;bottom:calc(112px + env(safe-area-inset-bottom))}}
+@media(pointer:coarse) and (min-width:601px){#pedals{right:auto;left:14px}}
+@media(max-width:600px){
+  input,textarea,select{font-size:16px}
+  #hud{top:calc(8px + env(safe-area-inset-top))}
+  nav{top:calc(70px + env(safe-area-inset-top));left:8px;right:8px;justify-content:space-between;padding:3px}
+  nav button{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:5px 2px;font-size:16px;line-height:1.1}
+  nav button span{display:block;margin:2px 0 0;font-size:9px}
+  footer{bottom:calc(8px + env(safe-area-inset-bottom))}
+  #powers{left:8px;right:8px;bottom:calc(98px + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-between;padding:3px;border-radius:18px}
+  #powers button{min-width:0;flex:1;padding:5px 0;font-size:16px}#powers span{font-size:9px;white-space:nowrap}
+  #pedals{bottom:calc(160px + env(safe-area-inset-bottom))}
+  #story,#story.high{left:8px;right:8px;width:auto;transform:none;top:calc(128px + env(safe-area-inset-top));bottom:auto;padding:7px 12px;font-size:12.5px}
+  #toast,#story.high{top:calc(128px + env(safe-area-inset-top))}
+  #banner{top:30%}
+  #drawer{bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+body:has(#drawer:not(.closed)) :is(#powers,#pedals),body:has(#recall.on) :is(#powers,#pedals){display:none}
+@media(max-height:500px) and (pointer:coarse){#powers{flex-direction:row;left:50%;right:auto;transform:translateX(-50%);bottom:98px}#story{top:70px;bottom:auto}#pedals{bottom:12px;left:10px}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="3D memory palace"></canvas>
 <div id="banner"><h1></h1><div></div></div>
+<div id="pedals"><button id="pBack" class="glass" title="Hold to back up">▼</button><button id="pGo" class="glass" title="Hold to pedal">▲</button></div>
 <div id="story" class="glass"><p></p></div>
 <div id="hud" class="glass"><div id="orb">1</div><div><div id="zname"></div><small><span id="counter"></span><span id="pill" class="chip"></span></small></div></div>
 <nav class="glass">
@@ -279,6 +303,1008 @@ The horn player tosses his apple core in a compost bin, and out peeps a visitor.
 A hornbill, with a ring of pink icing on his beak. You know where that came from.
 The hornbill flaps ahead of you to the very last stop: a giant ring doughnut.
 At the doughnut you finally open the envelope: “Well ridden. Now ride it all back from memory.”
+</script>
+<script type="text/plain" id="order">
+Samurai Helmet
+Butterfly
+Wind Chime
+Rhinoceros
+Dumpling Basket
+Tugboat
+Orbiting Satellite
+Level Crossing Hut
+Rooster Weathercock
+Sake Cup Set
+Kimono Rack
+Badger
+Curling Stone
+Kangaroo
+Beaker Trio
+Garden Spade
+Grasshopper
+Accordion
+Stethoscope Stand
+Chipmunk Acorns
+Scroll
+Spinning Top
+Mars Rover
+Arched Bridge
+Spectrometer Prism
+Ice Cream Cart
+Sewing Machine
+Lucky Cat
+Magnifying Glass
+Sack Truck
+Paper Fortune Teller
+Walrus
+Orange Half
+Harp
+Hockey Sticks
+Lobster
+Tape Measure
+Snow Shovel
+Bamboo Copter
+Polar Bear
+Spotlight
+Trophy Cup
+Bistro Table Set
+Sidecar Motorbike
+Sting Wasp
+Stork Chimney
+Hummingbird Feeder
+Leaf Blower
+Gumball Machine
+Cereal Box
+Spider Web
+Hydrofoil
+Galvanised Bucket
+Tandem Bicycle
+Blossom Tree
+Milk Churn
+Balance Gyroscope
+Birdhouse
+Comedy Mask
+Torii Gate
+Spinning Wheel
+Walking Yak
+Aubergine
+Hanging Basket Post
+Shrimp
+Dockside Winch
+Paddle Steamer
+Zen Rock Ring
+Shishi Odoshi
+Lizard Frill
+Anvil
+Hedge Shears
+Colander
+Server Tower
+Thumbtack
+Toy Sailboat Tub
+Meat Mallet
+Clarinet Stand
+Venetian Gondola
+Go Board
+Playground Slide
+Platypus
+Bilboquet Stacking Rings
+Molecule Model
+Basketball Hoop
+Game Controller
+Green Frog
+Bird Bath
+Typewriter
+Birthday Cake
+Spare Propeller
+Cargo Barrels Pallet
+Horseshoe Magnet
+Padlock
+Iron Archway
+Omikuji Box
+French Horn
+Compost Bin
+Hornbill
+Ring Doughnut
+Cable Car Gondola
+Climbing Carabiner
+First Aid Kit
+Fire Hydrant
+Strawberry
+Tea Set Tray
+Centaur
+Heraldic Shield
+Lemon
+Starfish Rock
+Walkie Talkie
+Biplane
+Drinks Vending Machine
+Anglerfish
+Three Headed Hydra
+Picnic Table
+Haystack Fork
+Traffic Light
+American Bison
+Mermaid Rock
+Threshing Flail Rack
+Coral Fan
+Lighthouse
+Snow Globe
+Dog Kennel
+Wall Telephone Booth
+Toffee Apple Stall
+Butterfly Net Stand
+Royal Throne
+Llama
+Maneki Coin
+Grindstone
+School Desk
+Jet Airliner
+Crossed Trekking Poles
+Cheetah
+Pirate Skull Flag
+Upright Piano
+Theatre Curtain
+Tetherball Pole
+Enamel Mug
+Banana Bunch
+Winner Podium
+Mute Swan
+Waterproof Map Case Compass Flag
+Pruning Secateurs
+Windpump
+Warthog
+Rolling Pin
+Swordfish
+Glass Conservatory
+Wizard Tower
+Telescope Dome
+Police Motorbike
+Cold Frame
+Tambourine
+Paper Screen Door
+Sea Turtle
+Sensu Screen
+Pillar Post Box
+Gingerbread Man
+Bookshelf
+Giant Clam
+Incense Burner
+Sleeping Bag Roll
+Open Book
+Weevil Acorn
+Kingfisher
+Ancient Oak
+Chochin Lantern Arch
+Bean Wigwam
+Pennant Mast
+Flask Distiller
+Dump Truck
+Film Projector
+Teacup and Saucer
+Pipe Stack
+Domino Run
+Wind Turbine
+Flying Fish
+Clay Chimenea
+Megaphone
+Tandem Kayak Rack
+Katana Stand
+Axe in Stump
+Skip Container
+Milk Bottle
+Rooster Weathervane
+Mole Hill
+Stone Horse Trough
+Lifeboat on Davits
+Mimic Chest
+Iron Garden Gate
+Centurion Standard
+Maracas
+Paper Parasol
+Leopard Rock
+Beehive Boxes
+Peppermill
+Spring Rider Horse
+Knitting Basket
+Crystal Ball
+Hamburger
+Monorail
+Giant Spring
+Painter Easel
+Trail Lantern
+Knight Armour
+Honey Pot
+Puppet Theatre Lights
+Mixing Bowl
+Campfire Ring
+Trampoline
+Ranger Hat Stand
+Telephone Switchboard
+Star Chart Disc
+Grand Piano
+Bubble Wand
+Tiered Fountain
+Cyclotron Magnet
+Digging Fork
+Fan Trellis
+Billy Goat
+3D Printer
+Magnetometer Compass Rose Dial
+Weaving Loom
+Moth Lamp
+Instant Camera
+Rain Barrel
+Hang Glider
+World Globe
+Tadpole Jar
+Twisted Pretzel
+Giant Teapot Kettle
+Viking Helm
+Garden Gnome
+Dragonfly
+Stack of Exam Papers
+Space Station Module
+Quill and Inkwell
+Giant Diamond
+Ladle Stand
+Sheet Music Note
+Hovercraft
+Anteater
+Folding Fan
+Vintage Car
+Popcorn Machine
+Toy Robot
+Ikebana Vase
+Grey Heron
+Axolotl
+Macaron Tower
+DNA Helix
+Toucan
+Laser Cannon Emitter
+Pirate Galleon
+Angelfish
+Generator
+Yard Broom
+French Fries
+Heart Model
+Fruit Pie
+Wishing Well
+Temizu Fountain Roof
+Electric Eel Coil
+Periodic Table Board
+Sundial
+Beaver Lodge
+Spaghetti Plate
+Jet Ski
+Smartphone
+Pineapple
+Morse Lamp Signal
+Pinwheel
+Jack in the Box
+Organ Pipes
+Artist Palette
+Trail Map Board
+Rocking Chair
+Welding Tanks
+Macaw
+Stone Water Basin
+Ringed Planet
+Ice Lolly
+Kettle on Stove
+Snowy Egret Nest
+Lunar Flag
+Telegraph Key
+Giant Tooth
+Garlic Bulb
+Festival Mask Stand
+Power Drill
+Water Canteen
+Windsock
+Poster Column
+Astronaut Suit
+Pancake Stack
+Pool Table
+Gorilla
+Ping Pong Table
+Tram Car
+Bunsen Burner
+Petrol Pump
+Snowplough
+Ambulance Van
+Twin Cherries
+Lion Dance Head
+Refrigerator
+Xylophone
+Telescope Tripod
+Garden Shed
+Market Stall
+Shark
+Washing Machine
+Kindling Hatchet Rack
+Oscilloscope
+Cuckoo Nest Egg Cup
+Outdoor Chess Table
+Kingcrab Shell Spire
+Fire Engine
+Iron Fire Pit
+Stag Deer
+Medusa Bust
+Parking Meter
+Dragon Egg
+Rose Arbor
+Sailing Boat
+Golf Flag
+Skateboard Ramp
+Praying Mantis
+Puzzle Piece
+Wine Barrel
+Raccoon
+Shogi Piece
+Clock Tower
+Popcorn Tub
+Hot Rod
+Snail Shell Spiral Stair
+Spatula Rack
+Hearing Trumpet Phonograph Cylinder
+Chilli Pepper
+Unicycle
+Garden Swing
+Drawbridge
+Matcha Bowl and Whisk
+Butter Stamp Sack Pile
+Toadstool Soup Pot
+Railway Crossing
+Penguin
+Grandfather Clock
+Bonsai Planter
+Windmill
+Mahjong Tiles
+Jester Cap Stand
+Pink Pig
+Peas in a Pod
+Forklift
+Woodpecker
+Hot-Air Balloon
+Sandcastle
+Red Crab
+Gong Stand
+Farm Gate
+Barometer
+Rubik Puzzle Cube
+Salt and Pepper
+Monkey Bars
+Bamboo Ladle Fence
+Milk Float
+Gold Coin Hoard
+Tuba
+Bacterium Model
+Chalkboard
+Covered Bridge
+Tow Truck
+Pogo Stick
+Chicken Coop
+Clapperboard
+VR Headset Stand
+Penny Farthing
+Bighorn Ram
+Ammonite Fossil
+Wooden Spoon Jar
+Yellow Taxi
+Ancient Amphora
+Cricket Wicket
+Squid
+Stopwatch
+Yo-Yo
+Butter Churn
+Archery Bow Stand
+Cider Press
+Fried Egg Toast
+Gazebo
+Cormorant Post
+Chameleon
+Reindeer Sleigh Deer
+Stone Lion Guardian
+Seed Drill
+Tragedy Mask
+Delivery Truck
+Hard Hat
+Ridge Tent
+World Tree Portal
+Carthorse
+Moai Sundering Totem
+Gramophone
+Wall Of Punch Cards Computer
+Great Sphinx
+Grey Wolf
+Stone Urn Planter
+Railway Signal Box
+Sand Hourglass
+Scarecrow
+Picnic Sandwich
+Bread Loaf
+Stand Mixer
+Ship Funnel
+Mudskipper Stump
+Sewing Pincushion
+Phoenix
+Street Litter Bin
+Bench Vice
+Cast Iron Pump
+Stretching Cat
+Marble Run
+Television Set
+Tortoise
+Submarine Periscope
+Golden Pyramid
+Senbei Grill
+Planetarium Projector
+Infrared Night Goggles
+Drum Kit
+Ice Skate
+Cooking Tripod Pot
+Red Envelope Stack
+Dolphin
+Robot Arm
+Griffin
+Hermit Crab
+Satellite Dish
+Football
+Cicada Stump
+Wooden Beehive
+Zebra
+Fusion Reactor Ring
+Coffee Pot
+Newspaper Vending Box
+Kick Scooter
+Hospital Bed
+Taco
+Town Notice Board
+Spectacles
+Electron Tube
+Mercury Thermometer
+Albatross
+Hitching Rail
+Fairy Mushroom House
+Outboard Motor Stand
+Hologram Projector
+Ruler and Set Square
+Saxophone
+Scarab Stone
+Library Ladder
+Skeleton Display
+Toy Tower Crane Game
+Window Box Stand
+Elven Bow Shrine
+Mallard Duck
+Seismograph
+Frying Pan and Egg
+Rugby Posts
+Pufferfish
+Abacus
+Seaplane
+Water Pump
+Fire Watch Tower
+Helicopter
+Guinea Pig
+Geta Sandals
+Pine Cluster
+Peacock
+Hot Dog Stand
+Road Pickaxe
+Solar System Model
+Oil Drum Set
+Rope Hammock
+Firefly Jar
+Toasting Marshmallow Stick
+Humpback Whale
+Compass Binnacle
+Toddler Sandpit
+Snail Shell
+Lemonade Stand
+Syringe
+Van de Graaff Dome
+Town Hand Bell
+Baby Pram
+Red Blood Cell
+Patio Parasol
+Candy Cane
+Unicorn
+Armchair
+Daruma Doll
+Roller Skate
+Ruined Temple
+Metronome
+Sextant
+Mine Cart
+Kiwi Bird
+Road Barrier
+Calligraphy Brush
+Ship Wheel
+Water Wheel
+Spell Book Lectern
+Giant Dice
+Climbing Wall
+Lab Centrifuge
+Steam Roller
+Picket Fence
+Toy Drum
+Anatomical Eye
+Jellyfish
+Film Camera
+Siege Tower
+Geisha Comb
+Hose Reel
+Torii Fox Mask Shrine Box
+Pelican
+Sea Urchin
+Sled
+Vulture Snag
+Director Chair
+Steam Locomotive
+Weather Station
+Viking Longship
+Cogwheel
+Treant Guardian
+Parcel Locker
+Go-Kart
+Minotaur Maze
+Trojan Horse
+Cooler Box
+Glider
+Moon Orb
+Ema Prayer Board
+Hibachi Brazier
+Solar Panel
+Water Tank Tower
+Pendulum Frame
+Flowerpot Stack
+Sake Barrel Stack
+Horse Carriage
+Submarine
+Toy Ninja Star
+Scientific Balance Orrery Clock
+Otedama Pile
+Leaf Rake
+Giant Hamster Wheel
+War Drum Banner
+Cement Mixer
+Baseball Bat Glove
+Pocket Compass
+Golf Cart
+Quail Family
+Sword In The Stone
+Referee Whistle
+Toy Aeroplane Mobile
+Battery
+Wrapped Sweet
+Sleeping Cot
+Hot Dog
+Anchor
+Shuttlecock and Paddle
+Cloisonne Vase
+Ostrich
+Caterpillar
+Shopping Trolley
+Ladybird
+Ice Resurfacer
+Taiyaki Sculpture
+Porcupine Log
+Grain Silo
+Roadwork Barrier
+Sandwich Board
+Paint Tube
+Handsaw
+Cryo Pod
+Space Rocket
+Electric Fan
+Stag Beetle
+Ranger Radio Post
+Electric Guitar
+Paper Clip
+Kitchen Scales
+Volleyball Net
+Arcade Machine
+Sloth Branch
+Crystal Radio Coil
+Red Tractor
+Chain Bollards
+Surfboard
+Compass Rose Stone
+Greek Column
+Stilts Pair
+Dairy Cow
+Surveillance Camera Pole
+Ice Cream Churn
+Kettlebell
+Acoustic Guitar
+Chef Knife Block
+Old Key
+Weeping Willow
+Cuttlefish
+Glove Puppet Booth
+Toy Building Blocks
+Sumo Ring
+Diving Helmet
+Meerkat Mound
+Comet Sculpture
+Snowshoe Pair
+Camera Drone
+Bottle Bank
+Walking Boot
+Bird Watching Hide
+Toaster
+Marble Statue
+Castle Keep
+Rowing Boat
+American Mailbox
+Crocodile
+Antenna Array
+Jam Jar
+Fortune Wheel
+Koala
+Virus Particle
+Striped Deckchair
+Flying Carpet
+Calculator
+Koi Carp
+Hula Hoop Rack
+Fencing Masks
+Vespa Scooter
+Kettle Barbecue
+Goldfish Scooping Tub
+Newspaper Kiosk
+Street Utility Cabinet
+Ink Stone
+Hiking Backpack
+Hanging Bat
+Vintage Radio
+Bongo Drums
+Harbour Bollard
+Stone Lantern
+Flamingo
+Castle Portcullis
+Paper Boat
+Fairy Lantern Flower
+Kendama Toy
+Microscope
+Teapot
+Manta Ray
+Hedgehog
+Garden Wheelbarrow
+Watering Can
+Signal Semaphore
+Violin Case
+Boxing Gloves
+Ant
+Iron Safe
+Radio Tower
+Toolbox
+Candy Sculptor Cart
+Postcard Spinner
+Wooden Bird Table
+Centipede Log
+Orangutan
+Kite on a Post
+Trail Signpost
+Gravy Boat
+Playground Roundabout
+Lawn Sprinkler
+Newton Cradle
+Rocking Horse
+Folding Camp Stool
+Cheese Wedge
+Origami Crane
+Gecko Wall
+Cocktail Glass
+Wooden Rope Bridge Posts
+Excavator
+Field Mouse Cheese
+Wheelie Bin
+Jackhammer
+Plasma Globe
+Mochi Mallet Mortar
+Bronze Temple Bell
+Stone Henge
+Poison Dart Frog
+Red Phone Box
+Flute Rack
+Soup Ladle
+Double Decker Bus
+Moray Eel Vase
+Pumpkin Lantern Pie Stand
+Shamisen Rack Koto
+Hopping Hare
+Flying Saucer
+Matryoshka Doll
+Old Cannon
+Robin
+Moon Lander
+Flower Cart
+Thread Spool
+Sitting Dog
+Vacuum Cleaner
+Binocular Post
+Camel
+Wardrobe
+Hooped Bike Rack
+Lamp Post
+Archery Target Rack
+Magnetic Tape Reels
+Kraken Tentacles
+Reading Bench
+Cupcake
+Citrus Juicer
+Clownfish Anemone
+Pocket Watch
+Wild Boar
+Stone Golem Fist
+Cymbal Pair
+Rickshaw
+Bear Box Locker
+Friendly Ghost Post
+Kayak
+Nautilus
+Ribbon Maypole
+Royal Crown
+Bulldozer
+Ice Cream Cone
+Noren Curtain Stall
+Lacquer Bento Tower
+Dumbbell Rack
+Camper Van
+Cash Machine
+Dartboard
+Zeppelin
+Bamboo Tanabata Tree
+Laptop
+Pinecone Sculpture
+Moose
+Lightning Rod Globe
+Autogyro Balloon Basket Lift
+Easter Island Head
+Light Bulb
+Teacher Bell
+Pharaoh Mask
+Coiled Cobra
+Blender
+Coconut Palm Drink
+Duckling Line
+Medicine Capsule
+Pagoda
+Conch Shell
+Feed Trough
+Giraffe
+Writing Bureau
+Music Box Ballerina
+Atom Model
+Magic Beanstalk
+Teddy Bear
+Poseidon Trident
+Lawn Mower
+Belisha Beacon
+Elephant
+Bamboo Grove
+Stack of Pancakes
+Asteroid Cluster
+Jetpack
+Outdoor Stove
+Washboard Tub
+Hammock Posts
+Blacksmith Forge
+Newt
+Chimney Sweep Brush
+Taiko Drum
+Catamaran
+Obelisk
+Tower Crane
+Sofa
+Sea Lion Rock
+Station Clock Post
+Octopus
+Life Ring Post
+Sushi Roll
+Picnic Hamper
+Claw Hammer
+Treadle Cradle
+Handcar
+Skittles Cannon
+Seagull on Piling
+Croquet Set
+Crescent Moon Seat
+Camp Kettle Tripod
+Sheep
+Skis and Poles
+Merry Go Round
+Stone Gargoyle
+Shipping Containers
+Genie Lamp
+Cheese Grater
+Harbour Buoy
+Fishing Rod Creel
+Treasure Map Table
+Kokeshi Doll
+Alchemist Athanor
+Log Cabin
+Snow Lantern Rabbit Charm
+Horse Shoe Post
+Pretzel Stand
+Barrel Organ
+Dining Table Vase
+Brown Bear
+Yarn Basket
+Civic Flagpole
+Horseshoe Crab
+Standing Mirror
+Dragon Boat Prow
+Wheelchair
+Porcelain Jar
+Cuckoo Clock
+Turkey
+Mushroom Risotto Lid
+Jump Vault Stilts
+Darning Mushroom
+Horse Plough
+Paint Roller
+Bathtub
+Sledge Hammer
+Alarm Clock
+Pachinko Cabinet
+Excalibur Anvil Scales Of Fate
+Pencil Cup
+Whisk
+Honey Bee
+Rune Stone
+Crow on Branch
+Wizard Hat
+Delivery Tricycle
+Barn Owl Box
+Scorpion
+Puffin
+Skipping Rope Posts
+Cable Drum
+Iguana Rock
+Narwhal
+Croissant
+Sea Serpent
+Grain Scoop Scale
+Canopic Jar
+War Catapult
+Parachute Drop
+Rope Coil
+Tiger
+Dress Mannequin
+Football Goal
+Drinking Tap Post
+Airship Mooring Mast
+Camp Chair
+Koinobori Flagpole
+Candelabra
+Step Ladder
+Cargo Crane Dock
+Giant Panda
+Canoe Paddle Rack
+Handbag
+Hourglass Bookend Pair
+Music Stand
+Four Poster Bed
+Giant Toadstool
+Ice Golem
+Egg Cup
+Firewood Stack
+Luggage Trolley
+Hat Box Tower
+Floor Lamp
+Ironing Board
+Cyclops
+Top Hat
+Desk Lamp
+Town Bicycle
+Tin Trunk
+Otter Raft
+Lab Flask Balance
+Coat Rack
+Seal with Ball
+Rotary Telephone
+Potion Bottle
+Punching Bag
+Seesaw
+Kaleidoscope Stand
+Chess Table Lamp Stool
+Swallow Wire
+Maple Tree
+Bus Shelter
+Umbrella Stand
+Dome Tent
+Weather Vane Arrow Pole
+Lemur
+Log Bench Table
+Trail Cairn
+Skunk
+Crystal Monolith
+Witch Cauldron
+Test Tube Rack
+Gold Pan Sluice
+Bone Dragon Skull
+Fennec Fox
+Wheat Sheaf
+Bagpipes
+Magic Wand
+Golden Chalice
+Giant Scissors
+Combine Harvester
+Desktop Computer
+Skate Helmet Rack
+Speedboat
+Ear Model
+Hippopotamus
+Oracle Brazier
+Draw Hoe
+Corn Cob
+Fishing Trawler
+Jelly Mould
+Enchanted Mirror Gate
+Crash Test Figure
+Apple Crate Stack
+Broccoli
+Floppy Disk
+Bow Saw Horse
+Measuring Jug
+Tesla Coil
+Red Squirrel
+Neuron Sculpture
+Racing Car
+Petri Dish Stack
+Egg Timer
+Armillary Sphere
+Metal Detector Arch
+Treble Clef
+Trumpet
+Brain Model
+Monkey
+Ripe Pear
+Traffic Cone Stack
+Ramen Bowl
+Conical Flask
+Covered Wagon
+Green Dragon
+Fallen Star
+Bowling Pins
+Soda Can
+Toy Soldier
+Brick Pallet
+Donkey
+Corkscrew
+Grape Cluster
+Red Apple
+Menko Card Fan
+Weighing Beam Scale
+Lollipop
+Lion
+Barbell Stand
+Submersible Probe Lander
+Monster Truck
+Hay Baler Bales
+Pizza Slice
+Waffle
+Hand Trowel
+Ferris Wheel
+Armadillo
+Onion
+Seahorse
+Tennis Racket
+Violin
+Conductor Podium
+Scaffold Tower
+Red Barn
+Monkey Wrench
+Pepper Mill
+Lung Model
+Watermelon Slice
+Chocolate Bar
+Carrot
+Lemonade Jug
+Basking Alligator Snapper
+Can Opener
 </script>
 <script type="text/plain" id="objects">
 #1
@@ -1516,22 +2542,9 @@ const LOCI = [];
   }
 }
 
-{ // the same order in both themes
-  const FAM=[/animal/, /spade|fork|rake|hoe|broom|shovel|pickaxe|hammer|shears|secateurs|trowel|saw|wrench|drill|vice|axe|hatchet|mower|ladder|hose|watering/i,
-    /piano|violin|guitar|harp|trumpet|tuba|horn|saxophone|clarinet|flute|accordion|bagpipes|drum|xylophone|cymbal|maracas|tambourine|organ|gramophone|music/i,
-    /car\b|bus\b|truck|van\b|bike|cycle|boat|ship|plane|train|tram|rocket|scooter|wagon|carriage|tractor|jet|glider|balloon/i,
-    /apple|banana|fruit|cake|bread|cheese|pizza|egg|tea|coffee|milk|cream|candy|sweet|sushi|ramen|pie\b|pot\b|pan\b|jar|bottle|cup/i,
-    /toy|doll|top\b|yo-yo|dice|puzzle|domino|teddy|kendama|pinwheel|ball/i, /statue|temple|arch|gate|tower|pyramid|column|fountain|pagoda|house|hut|shed|tent|cabin/i,
-    /heron|flamingo|swan|pelican|kingfisher|duck|penguin|puffin|gull|egret|peacock|toucan|macaw|robin|bird|crow|owl|vulture|quail|swallow|albatross|stork|ostrich|hornbill|turkey|phoenix|koi|whale|dolphin|shark|fish|octopus|squid|seahorse|crab|lobster|shrimp|turtle|tortoise|crocodile|frog|snake|cobra|lizard|gecko|newt|butterfly|dragonfly|bee\b|beetle|ant\b|spider|snail|bear|panda|wolf|deer|stag|boar|hedgehog|squirrel|raccoon|badger|skunk|moose|bison|elephant|giraffe|zebra|lion|tiger|leopard|hippo|rhino|gorilla|monkey|kangaroo|koala|camel|llama|sheep|cow|pig\b|goat|horse|donkey|dog|cat\b|hare|mouse|bat\b|sloth|armadillo|cheetah|meerkat|fox|yak|orangutan|lemur|warthog|ram\b|mole|chipmunk|hamster|walrus|seal|otter|beaver|platypus/i];
-  const items=LOCI.map(({name,type,parts,custom})=>({name,type,parts,custom})), groups=new Map();
-  const notAnimal=/toy|rocking|statue|stone|lantern|sculpt|model|bath|box|stand|teddy|wheel|cream|feeder|mask/i;
-  for(const it of items){ let f=!notAnimal.test(it.name) && /^(?:.*\b)?(?:x)/.test('') ? 7 : FAM.findIndex((re,i)=>i && i<7 && re.test(it.name));
-    if(FAM[7].test(it.name) && !notAnimal.test(it.name)) f=7; if(f<0) f=0; (groups.get(f) || groups.set(f,[]).get(f)).push(it); }
-  const R=mulberry32(2027), spread=[];
-  for(const [f,list] of groups){ list.sort(()=>R()-.5); list.forEach((it,i)=>spread.push({it,f,key:(i+.2+R()*.6)/list.length})); }
-  spread.sort((a,b)=>a.key-b.key);
-  for(let i=1;i<spread.length;i++) if(spread[i].f===spread[i-1].f){ const j=spread.findIndex((x,n)=>n>i && x.f!==spread[i].f); if(j>0 && j<i+8) [spread[i],spread[j]]=[spread[j],spread[i]]; }
-  spread.forEach(({it},i)=>Object.assign(LOCI[i],it));
+{ // a written-down order: shuffling in the browser gave iPhones a different palace from desktops
+  const byName=new Map(LOCI.map(({name,type,parts,custom})=>[name,{name,type,parts,custom}]));
+  $('order').textContent.trim().split('\n').forEach((n,i)=>Object.assign(LOCI[i],byName.get(n)));
 }
 
 /* ================= STATE ================= */
@@ -1574,8 +2587,9 @@ const rich = s => { const [a,k,b]=splitKeyword(s); return esc(a)+(k?`<mark class
 
 /* ================= SCENE ================= */
 const renderer = new THREE.WebGLRenderer({canvas:$('c'), antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
-renderer.setSize(innerWidth, innerHeight);
+const PHONE = matchMedia('(pointer:coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1, PHONE?1.5:2));
+renderer.setSize(innerWidth, innerHeight, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
@@ -1586,7 +2600,7 @@ controls.enabled = false; controls.enableDamping = true; controls.enablePan = fa
 
 const hemi = new THREE.HemisphereLight(0xffffff, 0x888888, 2.2); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 2.5); sun.castShadow = true;
-sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:4,far:110}); sun.shadow.camera.updateProjectionMatrix?.(); sun.shadow.bias=-.0004; sun.shadow.normalBias=.04;
+sun.shadow.mapSize.setScalar(PHONE?1024:2048); Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:4,far:110}); sun.shadow.camera.updateProjectionMatrix?.(); sun.shadow.bias=-.0004; sun.shadow.normalBias=.04;
 scene.add(sun, sun.target);
 const lamps = [0,1,2,3].map(()=>{ const l = new THREE.PointLight(0xffc06a, 0, 13, 1.6); scene.add(l); return l; });
 
@@ -3044,11 +4058,23 @@ addEventListener('pointerup',e=>{
   look.yaw=0; goTo(id); openEdit(spotsAt(id)[0]||spotOf(id));
 });
 addEventListener('pointercancel',()=>down=null);
+// hold to ride: the same as holding W or S on a keyboard
+for(const [id,key] of [['pGo','w'],['pBack','s']]){ const b=$(id);
+  b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.setPointerCapture?.(e.pointerId); keys.add(key); });
+  for(const n of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(n,()=>keys.delete(key));
+  b.addEventListener('contextmenu',e=>e.preventDefault()); }
+// pinch to zoom the view
+const fingers=new Map(); let gap=0;
+cv.addEventListener('pointerdown',e=>{ if(e.pointerType==='touch') fingers.set(e.pointerId,e); });
+cv.addEventListener('pointermove',e=>{ if(!fingers.has(e.pointerId)) return; fingers.set(e.pointerId,e); if(fingers.size!==2||orbit) return;
+  const [a,b]=[...fingers.values()], d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); if(gap) look.zoom=clamp(look.zoom*gap/Math.max(d,1),.6,2); gap=d; down=null; });
+for(const n of ['pointerup','pointercancel']) addEventListener(n,e=>{ fingers.delete(e.pointerId); gap=0; });
 let wheelAcc=0;
 cv.addEventListener('wheel',e=>{ if(orbit) return; e.preventDefault(); if(tour) return;
   if(e.ctrlKey||e.shiftKey){ look.zoom=clamp(look.zoom+(e.deltaY||e.deltaX)*.001,.6,2); return; }
   targetZ=clamp(targetZ-e.deltaY*.025, standZ(N), standZ(1)); fromTarget(); },{passive:false});
-addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+// follow the canvas itself: phone browsers can change its size without a window resize event
+new ResizeObserver(()=>{ const c=renderer.domElement, w=c.clientWidth, h=c.clientHeight; if(!w||!h) return; camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h,false); }).observe(renderer.domElement);
 
 /* ================= INTERACTIONS, POWERS, WILDLIFE ================= */
 const fxMat = new THREE.MeshBasicMaterial({vertexColors:true, toneMapped:false});
