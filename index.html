@@ -77,6 +77,9 @@ footer{position:fixed;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);
 #powers span{font-size:10px}
 #story{position:fixed;z-index:3;left:50%;bottom:112px;transform:translateX(-50%);width:min(560px,calc(100% - 100px));padding:9px 16px;border-radius:16px;text-align:center;font-size:14px;line-height:1.4;display:none;pointer-events:none}#story.on{display:block}#story.high{bottom:auto;top:84px}#story p{margin:0}
 @media(max-width:560px){#story{left:10px;transform:none;width:calc(100% - 90px);font-size:12px}}
+body:has(#toast.on) #story,body:has(#toast.on) #banner{opacity:0}
+#toast{border-radius:18px;text-align:center;width:max-content;max-width:min(560px,calc(100vw - 24px))}
+@media(max-width:760px){#toast{top:132px}#story.high{top:132px}#story{width:calc(100% - 104px)}}
 </style>
 </head>
 <body>
@@ -1266,6 +1269,7 @@ Bagpipes Display: c 0 .1 0 .9 1 .2 U; c 0 .9 0 .08 .08 1.6 D; s 0 2 0 .9 .65 .6 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = id => document.getElementById(id);
@@ -1330,7 +1334,7 @@ const groundY = (x,z) => CITY ? 0 : parkGround(x,z);
 
 /* ================= LOW-POLY MESH KIT ================= */
 class Kit {
-  constructor(){ this.p=[]; this.n=[]; this.c=[]; this.t={x:0,y:0,z:0,yaw:0,s:1}; this.glow=null; }
+  constructor(){ this.p=[]; this.n=[]; this.c=[]; this.t={x:0,y:0,z:0,yaw:0,s:1}; this.glow=null; this.fine=false; }
   at(x,y,z,yaw,s,fn){
     const o = this.t, c = Math.cos(o.yaw), q = Math.sin(o.yaw);
     this.t = {x:o.x+(x*c+z*q)*o.s, y:o.y+y*o.s, z:o.z+(-x*q+z*c)*o.s, yaw:o.yaw+yaw, s:o.s*s};
@@ -1358,11 +1362,21 @@ class Kit {
     for (const f of faces) for (let i=1;i<f.length-1;i++) this.tri(w[f[0]],w[f[i]],w[f[i+1]],col,mid);
   }
   box(x,y,z,w,h,d,col,r){
+    const e=Math.min(w,h,d)*.18;
+    if(this.fine && e>.008){ const v=[], f=[], H=[w/2,h/2,d/2];   // chamfered box: three points at every corner
+      for(let c=0;c<8;c++) for(let a=0;a<3;a++) v.push([0,1,2].map(j=>(c>>j&1?1:-1)*(H[j]-(j===a?0:e))));
+      const q=(c,a)=>c*3+a;
+      for(let a=0;a<3;a++){ const u=(a+1)%3, t=(a+2)%3;
+        for(let s=0;s<2;s++){ const c=s<<a; f.push([c,c|1<<u,c|1<<u|1<<t,c|1<<t].map(n=>q(n,a))); }
+        for(let n=0;n<4;n++){ const c=(n&1)<<u|(n>>1)<<t; f.push([q(c,u),q(c|1<<a,u),q(c|1<<a,t),q(c,t)]); } }
+      for(let c=0;c<8;c++) f.push([q(c,0),q(c,1),q(c,2)]);
+      return this.solid(v,f,col,x,y,z,r); }
     const v=[]; for(let i=0;i<8;i++) v.push([(i&1?w:-w)/2,(i&2?h:-h)/2,(i&4?d:-d)/2]);
     this.solid(v,[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]],col,x,y,z,r);
   }
   cyl(x,y,z,rt,rb,h,seg,col,r){
     const v=[],f=[],top=[],bot=[];
+    if(this.fine && seg>4) seg=Math.min(36,seg*3);
     for(let i=0;i<seg;i++){ const a=i/seg*TAU; v.push([Math.cos(a)*rb,-h/2,Math.sin(a)*rb],[Math.cos(a)*rt,h/2,Math.sin(a)*rt]); }
     for(let i=0;i<seg;i++){ const j=(i+1)%seg; f.push([i*2,j*2,j*2+1,i*2+1]); top.push(i*2+1); bot.push(i*2); }
     f.push(top,bot); this.solid(v,f,col,x,y,z,r);
@@ -1372,7 +1386,10 @@ class Kit {
     const P=1.618, L=1.902;
     const v=[[-1,P,0],[1,P,0],[-1,-P,0],[1,-P,0],[0,-1,P],[0,1,P],[0,-1,-P],[0,1,-P],[P,0,-1],[P,0,1],[-P,0,-1],[-P,0,1]]
       .map((p,i)=>{ const j = seed ? 1+Math.sin(seed*13+i*7.3)*.16 : 1; return [p[0]/L*rx*j, p[1]/L*ry*j, p[2]/L*rz*j]; });
-    this.solid(v,[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]],col,x,y,z);
+    let f=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+    if(this.fine){ const at_={}, nf=[], mid=(i,j)=>at_[i<j?i+'_'+j:j+'_'+i] ??= (()=>{ const m=[0,1,2].map(n=>(v[i][n]+v[j][n])/2), l=Math.hypot(m[0]/rx,m[1]/ry,m[2]/rz)||1, L0=Math.hypot(v[i][0]/rx,v[i][1]/ry,v[i][2]/rz); return v.push(m.map(c=>c/l*L0))-1; })();
+      for(const [i,j,k] of f){ const x_=mid(i,j), y_=mid(j,k), z_=mid(k,i); nf.push([i,x_,z_],[j,y_,x_],[k,z_,y_],[x_,y_,z_]); } f=nf; }
+    this.solid(v,f,col,x,y,z);
   }
   light(x,y,z){ (this.glow ||= []).push(this.world([x,y,z])); }
   geometry(){
@@ -2511,20 +2528,28 @@ function buildChunkCity(ci){
 }
 /* ================= LOCI STREAMING & PLAQUES ================= */
 const live = new Map();
+let fineM=null;
+const fineMat = () => { if(fineM) return fineM; fineM=new THREE.MeshStandardMaterial({vertexColors:true, roughness:.48, metalness:.08, envMap:envTex, envMapIntensity:.55});
+  fineM.onBeforeCompile = sh => { sh.vertexShader='varying vec3 vGp;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vGp=position;');
+    sh.fragmentShader='varying vec3 vGp;\nfloat gh(vec3 p){ return fract(sin(dot(floor(p),vec3(12.99,78.23,37.72)))*43758.55); }\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb*=.9+.1*gh(vGp*38.)+.08*gh(vGp*9.);'); };
+  KEEP.add(fineM); return fineM; };
+const nearRider = id => heroGap(id)>=-3 && heroGap(id)<=8;
 function buildLocus(id){
   const L=LOCI[id-1], k=new Kit(), R=mulberry32(id*31);
-  const hi = id<=HERO_UPTO && !!HERO[L.name] && heroGap(id)>=-3 && heroGap(id)<=8;
+  const hero_ = id<=HERO_UPTO && !!HERO[L.name], hi = nearRider(id);
+  k.fine = hi && !hero_;
   k.at(0,0,0,0,L.scale,()=>{
     const [za,zb,zt]=zoneBlend(L.z), ring=(zt>.5?zb:za).fl[id%3];
     if(CITY) k.cyl(0,.02,0,2.95,2.95,.05,18,ring); k.cyl(0,.04,0,2.72,2.8,.08,18,mix(L.z,'path').offsetHSL(0,-.05,.1));
-    if(hi){} else if(L.custom) L.top=buildObject(k,L.parts||'c 0 1 0 .3 .5 2 S; s 0 2.3 0 .4 .4 .4 Z');
+    if(hi && hero_){} else if(L.custom) L.top=buildObject(k,L.parts||'c 0 1 0 .3 .5 2 S; s 0 2.3 0 .4 .4 .4 Z');
     else BUILD[L.type](k,L.tint,R,id);
     const n=4+Math.floor(R()*6); for(let i=0;i<n;i++){ const a=R()*TAU; k.ball(Math.cos(a)*2.45,.2,Math.sin(a)*2.45,.17+R()*.1,i%3?LEAF:L.tint); }
   });
   const g=new THREE.Group(); g.position.set(L.x,0,L.z);
-  const body=G(solidMesh(k)); body.rotation.y=L.yaw; g.add(body);
+  const solid=solidMesh(k); if(k.fine){ const raw=solid.geometry; solid.geometry=toCreasedNormals(raw,Math.PI/4); if(solid.geometry!==raw) raw.dispose(); solid.material=fineMat(); }
+  const body=G(solid); body.rotation.y=L.yaw; g.add(body);
   let tick=null;
-  if(hi){ const h=makeHero(L.name); h.scale.setScalar(L.scale); h.position.y=.06; body.add(h); tick=h.userData.tick||h.children[0]?.userData.tick;
+  if(hi && hero_){ const h=makeHero(L.name); h.scale.setScalar(L.scale); h.position.y=.06; body.add(h); tick=h.userData.tick||h.children[0]?.userData.tick;
     h.updateMatrixWorld(true); const bb=new THREE.Box3().setFromObject(h); h.position.y-=Math.min(0,bb.min.y-.06); L.top=(bb.max.y-Math.min(0,bb.min.y-.06))/L.scale; }
   const glow=(k.glow||[]).map(p=>{ const c=Math.cos(L.yaw), s=Math.sin(L.yaw); return [p[0]*c+p[2]*s, p[1], -p[0]*s+p[2]*c]; });
   if(glow.length){ const hg=new THREE.BufferGeometry(); hg.setAttribute('position',new THREE.Float32BufferAttribute(glow.flat(),3)); g.add(new THREE.Points(hg,haloMat)); }
@@ -2600,7 +2625,7 @@ const refreshSigns = () => { for(const o of live.values()) setSign(o); };
 function freeHero(body){ body.children[1]?.traverse(o=>{ for(const m of [].concat(o.material||[])) if(!KEEP.has(m)) m.dispose(); if(o.isInstancedMesh) o.dispose(); }); }
 /* swap between the light and the detailed model as the explorer approaches or leaves */
 function swapDetail(){
-  for(const [id,o] of live){ if(id>HERO_UPTO || !HERO[o.L.name]) continue; const d=heroGap(id);
+  for(const [id,o] of live){ const d=heroGap(id);
     if(o.hi ? (d<-6||d>12) : (d>=-3&&d<=8)){ if(act?.o===o) continue; if(o.hi) freeHero(o.body); dispose(o.g); live.delete(id); buildLocus(id); return; } }
 }
 function stream(budget){
@@ -2689,10 +2714,17 @@ function ridePose(move){
 }
 /* one thin thread of story: each stop hands you on to the next */
 const STORY = $('story-lines').textContent.trim().split('\n');
+const CARRY={ sparks:['A spark skips off','One last spark points'], splash:['The splash runs','A trail of drips leads'], water:['A stream trickles','Wet tyre marks lead'],
+  dust:['The dust drifts','Footprints in the dust lead'], stars:['Something glints','A wink of light leads'], confetti:['The confetti blows','A paper streamer unrolls'], petals:['A petal sails','The petals blow'],
+  papers:['A loose page flutters','A torn note tumbles'], leaves:['The leaves swirl','One leaf cartwheels'], bubbles:['A bubble floats','A string of bubbles drifts'], smoke:['The smoke curls','A smoke ring wobbles'],
+  coins:['A coin rolls away','Your lucky penny spins off'], hearts:['A wave from a passer-by sends you on','Your heart says go'], feathers:['A feather floats','Something flaps off'], sweep:['You clear a path','The swept-up scraps scatter'],
+  notes:['The tune carries','An echo bounces'], snow:['A snowball rolls','Frosty tracks lead'], fire:['The glow lights the way','A flicker points'], crumbs:['A pigeon grabs a crumb and hops','The crumbs make a trail'] };
 function storyFor(id){
   if(STORY[id-1]) return STORY[id-1];
-  const a=LOCI[id-1].name.toLowerCase(), b=(LOCI[id]||LOCI[0]).name.toLowerCase();
-  return [`A note tucked under the ${a} says only: “Find the ${b}.” You push off.`, `The ${a} rattles as a cab goes by, and something rolls off toward the ${b}. You follow it.`, `“Past the ${a}?” says a passer-by. “Then you want the ${b}.”`, `You ring your bell at the ${a}; far down the block the ${b} seems to answer.`, `The ${a} casts a long shadow that points straight at the ${b}.`, `A pigeon snatches your ticket at the ${a} and flaps off toward the ${b}. After it!`][id%6];
+  const L=LOCI[id-1], N=LOCI[id]||LOCI[0], r=ruleFor(L.name), a=L.name.toLowerCase(), b=N.name.toLowerCase();
+  const stem=a.split(' ').pop().replace(/s$/,''), deed=r.msg.toLowerCase().includes(stem) ? r.msg+'.' : `At the ${a}: ${r.msg.charAt(0).toLowerCase()+r.msg.slice(1)}.`;
+  const c=(CARRY[r.fx]||CARRY.stars)[id%2], end=c.endsWith('sends you on')||c.endsWith('says go') ? `${c}, to the ${b}.` : [`${c} toward the ${b}.`,`${c}, all the way to the ${b}.`,`${c}; next stop, the ${b}.`][id%3];
+  return deed+' '+end;
 }
 let storyOn=true, storyAt=0;
 function showStory(){
